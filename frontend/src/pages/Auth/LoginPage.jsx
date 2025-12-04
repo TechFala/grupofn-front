@@ -83,6 +83,18 @@ const LoginPage = () => {
 
   return (
     <div className="login-page">
+      {/* Video Background */}
+      <video 
+        className="login-background-video"
+        autoPlay
+        loop
+        muted
+        playsInline
+      >
+        <source src="/Uma nova identidade, o mesmo compromisso com o seu sucesso!O que começou como Contabilidade FN e.mp4" type="video/mp4" />
+      </video>
+      <div className="login-background-overlay"></div>
+      
       <div className="login-container">
         <div className="login-left">
           <div className="login-brand">
