@@ -38,9 +38,10 @@ const LoginPage = () => {
       newErrors.email = 'E-mail inválido';
     }
     
-    if (!formData.senha) {
-      newErrors.senha = 'Senha é obrigatória';
-    }
+    // MODO TEMPORÁRIO: Senha não é mais obrigatória (login apenas com email)
+    // if (!formData.senha) {
+    //   newErrors.senha = 'Senha é obrigatória';
+    // }
     
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
