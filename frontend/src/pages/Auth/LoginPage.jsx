@@ -160,7 +160,7 @@ const LoginPage = () => {
               
               <div className="input-group">
                 <label htmlFor="senha" className="label">
-                  Senha
+                  Senha <span style={{ fontSize: '0.85rem', opacity: 0.7, fontWeight: 'normal' }}>(opcional - modo temporário)</span>
                 </label>
                 <input
                   type="password"
@@ -169,7 +169,7 @@ const LoginPage = () => {
                   className={`input ${errors.senha ? 'input-error' : ''}`}
                   value={formData.senha}
                   onChange={handleChange}
-                  placeholder="••••••••"
+                  placeholder="Opcional (modo temporário)"
                   disabled={loading}
                 />
                 {errors.senha && (
