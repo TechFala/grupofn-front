@@ -91,7 +91,7 @@ const LoginPage = () => {
         muted
         playsInline
       >
-        <source src="/Uma nova identidade, o mesmo compromisso com o seu sucesso!O que começou como Contabilidade FN e.mp4" type="video/mp4" />
+        <source src="/Está preparado para viver a magia!.mp4" type="video/mp4" />
       </video>
       <div className="login-background-overlay"></div>
       
