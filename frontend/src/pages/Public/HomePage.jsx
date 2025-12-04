@@ -101,7 +101,7 @@ const HomePage = () => {
               {tituloHero.includes('Grupo FN') ? (
                 <>
                   {tituloHero.replace('Grupo FN', '').trim()}
-                  <span className="hero-title-accent">Grupo FN</span>
+                  <span className="hero-title-accent"> Grupo FN</span>
                 </>
               ) : tituloHero.includes('Grupo') ? (
                 tituloHero.split('Grupo').map((part, i) => (
