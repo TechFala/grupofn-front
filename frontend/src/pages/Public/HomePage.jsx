@@ -84,6 +84,15 @@ const HomePage = () => {
       {/* Hero Section */}
       <section className="hero-section">
         <div className="hero-background">
+          <video 
+            className="hero-video"
+            autoPlay
+            loop
+            muted
+            playsInline
+          >
+            <source src="/Uma nova identidade, o mesmo compromisso com o seu sucesso!O que começou como Contabilidade FN e.mp4" type="video/mp4" />
+          </video>
           <div className="hero-overlay"></div>
         </div>
         <div className="container">
