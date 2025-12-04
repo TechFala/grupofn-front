@@ -86,8 +86,9 @@ const LoginPage = () => {
       <div className="login-container">
         <div className="login-left">
           <div className="login-brand">
-            <img src="/logo-fn-full.svg" alt="Grupo FN" className="login-logo" />
-            <h1 className="login-brand-title">Grupo FN</h1>
+            <h1 className="login-brand-title">
+              Grupo FN
+            </h1>
             <p className="login-brand-subtitle">
               Hub de Soluções Empresariais
             </p>
