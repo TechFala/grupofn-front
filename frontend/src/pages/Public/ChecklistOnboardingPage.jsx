@@ -55,9 +55,21 @@ const ChecklistOnboardingPage = () => {
         <div className="checklist-header">
           <h1 className="checklist-title">Checklist de Onboarding Antecipado</h1>
           <p className="checklist-subtitle">
-            Prepare-se para o processo de onboarding. Confira todas as informações 
-            e documentos necessários.
+            <strong>Este é um guia informativo para prospects.</strong> Aqui você encontrará informações sobre o processo de onboarding, 
+            documentos necessários e etapas que serão realizadas quando você se tornar cliente do Grupo FN.
           </p>
+          <div className="checklist-alert" style={{
+            background: 'rgba(11, 21, 169, 0.1)',
+            border: '1px solid rgba(11, 21, 169, 0.3)',
+            borderRadius: '8px',
+            padding: '1rem',
+            marginTop: '1rem',
+            fontSize: '0.95rem',
+            color: 'var(--text-primary)'
+          }}>
+            <strong>⚠️ Importante:</strong> O onboarding real começa apenas após você se tornar cliente e fazer login na plataforma. 
+            Este checklist é apenas uma prévia informativa do que será necessário.
+          </div>
         </div>
 
         {loading ? (
