@@ -35,50 +35,19 @@ export const AuthProvider = ({ children }) => {
       hasCheckedAuth.current = true;
       const token = localStorage.getItem('directus_token');
       
-      if (token) {
+      if (token && token.startsWith('mock-token-')) {
+        // MODO TEMPORÁRIO: Se for token mockado, restaurar usuário do localStorage
         try {
-          // Verificar se o token ainda é válido e buscar dados do usuário
-          const response = await authService.me();
-          const userData = response.data.data;
-          
-          // Buscar nome do role se necessário
-          let perfil = 'Cliente';
-          if (userData.role) {
-            // Se role é um objeto com name, usar diretamente
-            if (typeof userData.role === 'object' && userData.role.name) {
-              perfil = userData.role.name;
-            } else if (typeof userData.role === 'string') {
-              // Se role é apenas o ID, precisamos buscar o nome (por enquanto usar ID)
-              perfil = userData.role;
-            }
+          const savedUser = localStorage.getItem('mock_user');
+          if (savedUser) {
+            const user = JSON.parse(savedUser);
+            setUser(user);
+            setIsAuthenticated(true);
           }
-          
-          // Mapear dados do Directus para o formato esperado
-          const mappedUser = {
-            id: userData.id,
-            nome: userData.first_name && userData.last_name 
-              ? `${userData.first_name} ${userData.last_name}`.trim()
-              : userData.email || 'Usuário',
-            email: userData.email,
-            perfil: perfil
-          };
-          
-          setUser(mappedUser);
-          setIsAuthenticated(true);
         } catch (error) {
-          // Token inválido ou expirado
-          console.error('Token inválido ou expirado:', error);
-          // Limpar tokens apenas se for erro 401 (não autorizado)
-          if (error.response?.status === 401) {
-            localStorage.removeItem('directus_token');
-            localStorage.removeItem('directus_refresh_token');
-            setUser(null);
-            setIsAuthenticated(false);
-          } else {
-            // Outros erros (rede, etc) - manter token mas não autenticar
-            setUser(null);
-            setIsAuthenticated(false);
-          }
+          console.error('Erro ao restaurar usuário mockado:', error);
+          localStorage.removeItem('directus_token');
+          localStorage.removeItem('mock_user');
         } finally {
           setLoading(false);
         }
@@ -125,8 +94,9 @@ export const AuthProvider = ({ children }) => {
       perfil: userData.perfil
     };
     
-    // Salvar token mockado para manter compatibilidade
+    // Salvar token mockado e usuário para manter compatibilidade
     localStorage.setItem('directus_token', `mock-token-${email.toLowerCase()}`);
+    localStorage.setItem('mock_user', JSON.stringify(mockUser));
     
     setUser(mockUser);
     setIsAuthenticated(true);
@@ -137,16 +107,12 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = async () => {
-    try {
-      await authService.logout();
-    } catch (error) {
-      console.error('Erro ao fazer logout:', error);
-    } finally {
-      localStorage.removeItem('directus_token');
-      localStorage.removeItem('directus_refresh_token');
-      setUser(null);
-      setIsAuthenticated(false);
-    }
+    // Limpar tokens e dados do usuário
+    localStorage.removeItem('directus_token');
+    localStorage.removeItem('directus_refresh_token');
+    localStorage.removeItem('mock_user');
+    setUser(null);
+    setIsAuthenticated(false);
   };
 
   const value = {
