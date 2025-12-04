@@ -91,53 +91,49 @@ export const AuthProvider = ({ children }) => {
   }, []); // Executar apenas uma vez na montagem
 
   const login = async (email, password) => {
-    try {
-      const response = await authService.login(email, password);
-      const { access_token, refresh_token, expires } = response.data.data;
-      
-      // Salvar tokens
-      localStorage.setItem('directus_token', access_token);
-      if (refresh_token) {
-        localStorage.setItem('directus_refresh_token', refresh_token);
+    // MODO TEMPORÁRIO: Login apenas com email (sem senha) para demonstração
+    // Mapeia o email para o perfil do usuário
+    
+    // Mapeamento de emails para perfis
+    const emailToProfile = {
+      'admin@gruponf.com': { perfil: 'Admin', nome: 'Administrador' },
+      'gestao@gruponf.com': { perfil: 'Gestão', nome: 'Gestão' },
+      'comercial@gruponf.com': { perfil: 'Comercial', nome: 'Comercial' },
+      'supervisor@gruponf.com': { perfil: 'Supervisor', nome: 'Supervisor' },
+      'cs@gruponf.com': { perfil: 'CS', nome: 'Sucesso do Cliente' },
+      'cliente@gruponf.com': { perfil: 'Cliente', nome: 'Cliente' },
+    };
+    
+    // Verificar se o email está no mapeamento
+    const userData = emailToProfile[email.toLowerCase()];
+    
+    if (!userData) {
+      // Se não estiver no mapeamento, usar padrão baseado no domínio ou Admin
+      const domain = email.split('@')[1];
+      if (domain === 'gruponf.com') {
+        userData = { perfil: 'Admin', nome: 'Usuário' };
+      } else {
+        userData = { perfil: 'Cliente', nome: 'Cliente' };
       }
-      
-      // Buscar dados do usuário
-      const userResponse = await authService.me();
-      const userData = userResponse.data.data;
-      
-      // Buscar nome do role se necessário
-      let perfil = 'Cliente';
-      if (userData.role) {
-        // Se role é um objeto com name, usar diretamente
-        if (typeof userData.role === 'object' && userData.role.name) {
-          perfil = userData.role.name;
-        } else if (typeof userData.role === 'string') {
-          // Se role é apenas o ID, precisamos buscar o nome (por enquanto usar ID)
-          perfil = userData.role;
-        }
-      }
-      
-      // Mapear dados do Directus para o formato esperado
-      const mappedUser = {
-        id: userData.id,
-        nome: userData.first_name && userData.last_name 
-          ? `${userData.first_name} ${userData.last_name}`.trim()
-          : userData.email || 'Usuário',
-        email: userData.email,
-        perfil: perfil
-      };
-      
-      setUser(mappedUser);
-      setIsAuthenticated(true);
-      
-      return { success: true, user: mappedUser };
-    } catch (error) {
-      console.error('Erro ao fazer login:', error);
-      return { 
-        success: false, 
-        error: error.response?.data?.errors?.[0]?.message || 'E-mail ou senha incorretos' 
-      };
     }
+    
+    // Criar usuário mockado (sem autenticação real)
+    const mockUser = {
+      id: `user-${email.toLowerCase().replace('@', '-').replace('.', '-')}`,
+      nome: userData.nome,
+      email: email,
+      perfil: userData.perfil
+    };
+    
+    // Salvar token mockado para manter compatibilidade
+    localStorage.setItem('directus_token', `mock-token-${email.toLowerCase()}`);
+    
+    setUser(mockUser);
+    setIsAuthenticated(true);
+    
+    console.log('✅ Login temporário (sem senha):', mockUser);
+    
+    return { success: true, user: mockUser };
   };
 
   const logout = async () => {
