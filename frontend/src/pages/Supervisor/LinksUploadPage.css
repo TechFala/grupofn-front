@@ -1,0 +1,45 @@
+.links-upload-page {
+  padding: var(--spacing-xl);
+  min-height: calc(100vh - 64px);
+}
+
+.link-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.link-code {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  background-color: var(--bg-secondary);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-family: monospace;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.link-expiracao {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin: var(--spacing-xs) 0 0 0;
+}
+
+.documentos-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+.text-muted {
+  color: var(--text-light);
+  font-size: 1.25rem;
+  cursor: not-allowed;
+}
+
+/* Reutiliza outros estilos de ClientesListPage.css */
+
+

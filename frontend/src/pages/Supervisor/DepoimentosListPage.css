@@ -1,0 +1,67 @@
+.depoimentos-list-page {
+  padding: var(--spacing-xl);
+  min-height: calc(100vh - 64px);
+}
+
+.depoimentos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.depoimento-card {
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  border: 2px solid var(--bg-tertiary);
+}
+
+.depoimento-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.depoimento-avaliacao {
+  font-size: 1.25rem;
+}
+
+.depoimento-texto {
+  font-size: 1rem;
+  color: var(--text-primary);
+  font-style: italic;
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.6;
+}
+
+.depoimento-autor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-md);
+}
+
+.depoimento-autor strong {
+  color: var(--text-primary);
+  font-size: 0.875rem;
+}
+
+.depoimento-autor span {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.depoimento-actions {
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--bg-tertiary);
+}
+
+@media (max-width: 768px) {
+  .depoimentos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+

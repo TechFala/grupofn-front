@@ -1,0 +1,29 @@
+.pesquisas-list-page {
+  padding: var(--spacing-xl);
+  min-height: calc(100vh - 64px);
+}
+
+.respostas-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.respostas-info span {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  min-width: 60px;
+}
+
+.progresso-bar-small {
+  flex: 1;
+  height: 6px;
+  background-color: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  max-width: 100px;
+}
+
+/* Reutiliza outros estilos de ClientesListPage.css */
+
+

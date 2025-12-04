@@ -1,0 +1,92 @@
+.onboarding-list-page {
+  padding: var(--spacing-xl);
+  min-height: calc(100vh - 64px);
+}
+
+.empresas-container {
+  margin-top: var(--spacing-xl);
+}
+
+.empresas-table {
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.empresas-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.empresas-table thead {
+  background-color: var(--bg-secondary);
+}
+
+.empresas-table th {
+  padding: var(--spacing-md);
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--bg-tertiary);
+}
+
+.empresas-table td {
+  padding: var(--spacing-md);
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--bg-tertiary);
+}
+
+.empresas-table tbody tr:hover {
+  background-color: var(--bg-secondary);
+}
+
+.progresso-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-width: 120px;
+}
+
+.progresso-bar-small {
+  flex: 1;
+  height: 8px;
+  background-color: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progresso-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+  transition: width var(--transition-base);
+}
+
+.progresso-texto {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  min-width: 40px;
+  text-align: right;
+}
+
+.table-actions {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+@media (max-width: 968px) {
+  .empresas-table {
+    overflow-x: auto;
+  }
+  
+  .empresas-table table {
+    min-width: 1000px;
+  }
+}
+
+

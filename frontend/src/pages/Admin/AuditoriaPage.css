@@ -1,0 +1,18 @@
+.auditoria-page {
+  padding: var(--spacing-xl);
+  min-height: calc(100vh - 64px);
+}
+
+.valor-anterior {
+  color: var(--color-error);
+  text-decoration: line-through;
+}
+
+.valor-novo {
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+/* Reutiliza outros estilos de ClientesListPage.css */
+
+

@@ -1,0 +1,720 @@
+Grupo FN – Mapa de
+Requisitos
+Versão: 5.0
+Data: 30/07/2025
+Autores: Fátima
+Revisado em: 01/08/2025
+Revisado por: Ana e Raniel
+Confirmado em:
+Confirmado por:
+1. Descrição e visão geral do projeto
+A Plataforma FN tem como objetivo oferecer aos clientes do Grupo FN acesso
+aos serviços contratados e oportunidade de adquirir novas soluções, em um
+ambiente intuitivo, funcional e informativo, promovendo uma experiência
+encantadora.
+2. Requisitos
+Nos Requisitos são definidas as funcionalidades e propriedades que o software
+deve apresentar, para atender as demandas solicitadas e ajudar o usuário a
+realizar seus objetivos.
+Para coletar os requisitos do projeto serão realizadas reuniões com o cliente e
+sua equipe, a fim de entender o negócio e as principais necessidades da
+empresa.
+2.1. Informações gerais
+O Grupo FN é um hub de soluções empresariais, oferecendo Consultoria, BPO’s,
+Treinamentos, Soluções de RH, Certificado Digital, Análise Tributária, Soluções
+Tributárias, entre outros.
+A experiência do cliente é prioridade e a principal motivação para o
+desenvolvimento desta solução digital. Além dos clientes e prospects, usuários
+do Grupo FN como equipe de gestão, equipe comercial e sucesso do cliente,
+também terão acesso à plataforma.
+3. Atores
+Atores são a representação de usuários que têm algum nível de contato com a
+solução a ser desenvolvida.
+Os atores mapeados são:
+Adm. Administrador: Usuários de uso privilegiado para criação/edição de
+outros usuários e atribuição de permissões.
+GU. General Users (Todos os usuários): São todos os usuários que terão
+acesso ao sistema. Demais atores que tiverem acesso são especializações
+desse papel.
+GS. Gestão: São os usuários responsáveis por apoiar o perfil Admin, gerindo a
+experiência de treinamentos, notificações e cadastros dos clientes.
+CM. Comercial: Perfil responsável pela gestão de prospects e clientes,
+analisando e respondendo estes usuários após a realização de simulações.
+SD. Supervisor de Departamento: São os usuários responsáveis por gerenciar
+o processo de onboarding definindo o momento de finalização, gestão e envio
+de links, além de atribuir o CS responsável por cada cliente.
+CS. Sucesso do Cliente: São os usuários responsáveis por acompanhar os
+clientes em sua jornada na plataforma, tirando dúvidas e realizando todo o apoio
+necessário.
+CL. Cliente: Usuários que utilizarão a plataforma para gerir suas empresas, com
+conformidade fiscal e recebendo suporte especializado.
+3.1. Permissões e funcionalidades por Perfil/Ator
+GU – Todos os usuários
+Código Descrição Aprovação Observações
+GU-1
+Receber por e-mail um link para definir a
+senha de acesso à plataforma.
+GU-2 Recuperar senha usando conta de e-mail.
+GU-3
+Visualizar seu próprio perfil de usuário e
+editar a senha caso precise.
+GU-4
+Acessar o sistema utilizando seus dados de
+acesso (login e senha).
+GU-5
+Escolher se deseja ativar verificação em
+duas etapas ao fazer login.
+GU-6
+Na tela inicial acessar a apresentação
+institucional do Grupo FN, contendo vídeo,
+imagens e textos.
+GU-7
+Na tela inicial realizar a simulação de planos
+no Grupo FN preenchendo um questionário.
+GU-8
+Caso o usuário não tenha restrições de
+CNAE ou CNPJ, após preencher o
+questionário, visualizará uma tela com os
+planos indicados (sem valores), seguido de
+uma tela para envio de dados de contato
+para o Grupo FN.
+GU-9
+Caso o usuário tenha restrições de CNAE
+ou CNPJ, após preencher o questionário,
+visualizará uma tela para envio dos dados
+de contato para o Grupo FN.
+GU-10 Na tela inicial, entrar em contato com o
+Grupo FN por meio do whatsapp.
+GU-11
+Na tela inicial o usuário poderá realizar
+treinamentos por meio de vídeos, artigos e
+Perguntas Frequentes que estejam
+disponíveis.
+GU-12
+Na tela inicial o usuário terá acesso a uma
+página de Checklist de Onboarding
+Antecipado, no qual encontrará todas as
+informações referentes ao processo de
+onboarding, documentos necessários, entre
+outras informações.
+GU-13
+Na tela inicial o usuário poderá acessar a
+opção Nossos Serviços, na qual será
+apresentado as opções de serviços
+oferecidos pelo Grupo FN.
+GU-14
+O usuário poderá Salvar ou Cancelar a ação
+de criar ou editar informações cadastradas,
+por meio de um modal de confirmar da ação
+antes de ser finalizada.
+Adm – Administrador
+Código Descrição Aprovação Observações
+Adm-1
+Acessar a tela inicial e ter a visão do
+dashboard, um menu superior com acesso
+ao perfil, e menu lateral para navegar entre
+as funcionalidades de:
+- Lista e cadastro de usuários;
+- Lista e cadastro de clientes;
+- Lista e cadastro de prospects;
+- Lista de empresas;
+- Questionários;
+- Planos;
+- Auditoria de informações;
+- Cadastro de status e finalidades.
+Todas as listagens contarão com uma barra
+de busca e filtros.
+Dashboard
+Adm-2
+Visualizar o Dashboard dividido em:
+- Simulações:
+- Quantidade de simulações realizadas
+por prospects;
+- Quantidade de simulações realizadas
+por clientes com contrato digital;
+- Quantidade de simulações realizadas
+por clientes com contrato premium;
+- Quantidade de simulações realizadas
+por clientes com contrato standard;
+- Clientes:
+- Quantidade de clientes com contrato
+digital;
+- Quantidade de clientes com contrato
+premium;
+- Quantidade de clientes com contrato
+standard;
+Por padrão, as informações apresentadas
+devem ser referentes ao mês vigente.
+Adm-3
+Filtrar as informações do Dashboard de
+Clientes com as informações de:
+- Tipo de atividade (CNAE);
+- Segmentação;
+- Honorário (Faixa de valores);
+- Regime tributário.
+Adm-4
+Filtrar as informações do Dashboard de
+Clientes e de Simulações por tempo.
+Lista e cadastro de usuários
+Adm-5
+Acessar a Lista de usuários, com as
+seguintes informações:
+- Nome;
+- Setor;
+- E-mail;
+- Permissões;
+- Status.
+Por padrão serão apresentados apenas os
+usuários com status ativo.
+Adm-6
+Filtrar os usuários por setor, status e
+permissões.
+Adm-7
+Cadastrar novos usuários, preenchendo os
+seguintes dados:
+- Nome (Campo de entrada de texto);
+- Setor (Lista suspensa contendo todos os
+setores do Grupo FN);
+- E-mail (Campo de entrada de texto com
+validação se foi preenchido um e-mail);
+- Permissões.
+Lista e Cadastro de clientes
+Adm-8
+Acessar a Lista de Clientes, com as
+seguintes informações:
+- Nome;
+- E-mail;
+- Telefone;
+- Endereço (Logradouro, UF, CEP);
+- CNPJs vinculados;
+ - Tipo de contrato;
+- Simulação (respostas e resultado);
+- Status.
+Ao acessar o cliente, o usuário terá acesso
+também ao histórico de simulações
+preenchidas para cada empresa do cliente.
+Por padrão serão apresentados apenas os
+clientes com status ativo.
+Adm-9
+Criar clientes com os seguintes campos
+para preenchimento:
+- Nome (Campo de entrada de texto);
+- E-mail (Campo de entrada de texto com
+validação se foi preenchido um e-mail);
+- CPF;
+- CNPJs (por meio de uma lista suspensa
+com pesquisa, adicionar todos os CNPJs
+que estiverem vinculados a este usuário).
+- Selecionar se este CNPJ será uma
+exceção ao preencher simulação;
+- Selecionar o tipo de contrato.
+Adm-10
+Filtrar os clientes por UF, Status, Tipo de
+Contrato, resultado de simulação, status de
+simulação e exceção.
+Lista de Empresas
+Adm-11
+Visualizar a lista de empresas cadastradas
+e atualizadas no Domínio.
+Adm-12 Selecionar empresas em massa e marcá-las
+como exceção ao preencher simulação.
+Adm-13 Filtrar por CNAE, UF, Regime Tributário e
+Exceção (seja por CNAE ou CNPJ).
+Lista e Cadastro de prospects
+Adm-14
+Acessar a Lista de Prospects, com as
+seguintes informações:
+- Nome;
+- E-mail;
+- Telefone
+- Endereço;
+- Simulação (respostas e resultado).
+Adm-15
+Criar prospects com os seguintes campos
+para preenchimento:
+- Nome (Campo de entrada de texto);
+- E-mail (Campo de entrada de texto com
+validação se foi preenchido um e-mail);
+- Telefone;
+- CPF;
+- Simulação (preencher simulação).
+Adm-16 Filtrar os prospects por resultado de
+simulação, status de simulação e UF.
+Adm-17 Acessar as informações de cada prospect,
+incluindo o histórico de simulações.
+Questionários
+Adm-18
+Criar três tipos de questionários:
+- Simulação para Prospects;
+- Simulação para Clientes;
+- Pesquisa de Satisfação.
+Adm-19
+Inserir perguntas nos formatos:
+- Texto longo;
+- Escolha Única (texto e número);
+- Múltipla Escolha;
+Cada pergunta/resposta receberá um peso
+diferente para cálculo do plano.
+Planos
+Adm-20
+Criar e editar planos com os campos:
+- Nome do plano;
+- Preço:
+- Funcionalidades (separadas por “,” ou “;”)
+- Documentos necessários (separadas por
+“,” ou “;”);
+- Tempo estimado de onboarding;
+- Pontuação (quantos pontos o prospect ou
+cliente deve atingir para que este plano seja
+oferecido para ele após uma simulação).
+Auditoria
+Adm-21
+Emitir um relatório de alterações nos planos,
+dentro de um período de tempo, contendo
+as informações:
+- Usuário que alterou;
+- Data de alteração;
+- Campo editado.
+Cadastro de status e Finalidades
+Adm-22
+Criar status e atribuir suas finalidades (se
+serão utilizados para prospects, clientes,
+onboarding, entre outros...).
+Adm-23
+Poderá determinar usuários específicos que
+terão ou não acesso para utilização de
+determinados status.
+GS – Gestão
+Código Descrição Aprovação Observações
+GS-0
+Por padrão o login destes usuários terá
+verificação em duas etapas.
+GS-1
+Acesso às telas de:
+- Dashboard
+- Lista e cadastro de prospects;
+- Lista e cadastro de clientes;
+- Lista de empresas;
+- Edição de planos
+- Treinamentos
+- Notificações para o cliente
+Todas as listagens contarão com uma barra
+de busca e filtros.
+Dashboard
+GS-2
+Acessar a tela de Dashboard desenvolvido
+por PowerBI.
+Lista e Cadastro de prospects
+GS-3 Adm-14, Adm-15, Adm-16, Adm-17
+Lista e Cadastro de clientes
+GS-4 Adm-8, Adm-9, Adm-10
+Lista de Empresas
+GS-5 Adm-11, Adm-12, Adm-13
+Edição de planos
+GS-6
+Editar informações cadastradas em planos
+existentes.
+Notificações para o cliente
+GS-7
+Criar notificações, escolher se serão
+enviadas para:
+- Todos os clientes;
+- Os clientes com determinado Cnae;
+- Clientes de determinado Regime tributário.
+GS-8
+Definir se deseja enviar imediatamente ou
+em outra data. Em uma mesma notificação
+poderá escolher que até 3 mensagens
+sejam enviadas em diferentes períodos, por
+exemplo, uma mensagem 15 dias antes da
+uma data fina, outra 7 dias antes e uma na
+data determinada.
+GS-9
+Lista com as notificações enviadas:
+- Título;
+- Data de envio;
+- Status.
+GS-10 Enviar as notificações via sistema, e-mail e
+whatsapp dos clientes.
+Treinamentos
+GS-11
+Realizar as seguintes ações:
+- Upload de vídeos;
+ - Definir sequência de vídeos
+recomendada (Aula 1, 2, 3...).
+- Cadastro de Perguntas Frequentes;
+- Cadastro de Artigos;
+- Painel de gestão de slides e posteres;
+- Gestão de comentários nos vídeos.
+GS-12
+Em upload de vídeos o usuário poderá
+escolher se o vídeo será exclusivo para
+clientes ou se estará disponível também
+para prospects (usuários não logados).
+GS-13 Em upload de vídeos o usuário poderá
+cadastrar uma descrição ao vídeo.
+GS-14
+Em cadastro de Perguntas Frequentes o
+usuário poderá cadastrar uma pergunta e a
+sua resposta, marcar se esta resposta está
+presente em algum vídeo e qual a
+minutagem.
+As Perguntas Frequentes aparecerão na
+tela dos respectivos vídeos de treinamento.
+GS-15
+Em upload de artigos o usuário poderá
+escolher se o artigo será exclusivo para
+clientes ou se estará disponível também
+para prospects (usuários não logados).
+GS-16
+Em upload de artigos o usuário também
+poderá cadastrar título, texto e imagens.
+GS-17
+Em painel de gestão de slides e posteres o
+usuário poderá:
+- Inserir imagens;
+- Inserir e editar (conteúdo, posição,
+transparência, cor de fonte e fundo) textos,
+sendo textos de título e descrição;
+- Definir link para que o usuário seja
+encaminhado para outra página ao clicar no
+slide;
+- Definir período de exibição daquele slide
+para o cliente (dias, semanas, meses ou
+permanente).
+GS-18
+Em gestão de comentários em vídeos o
+usuário poderá aprovar ou não que um
+comentário seja exibido na página do vídeo.
+CM – Comercial
+Todas os questionários de simulação respondidos pelo prospect ou cliente
+devem ter suas informações levadas ao 4C, criando um cadastro no caso de
+prospects que estão aparecendo pela primeira vez, ou atualizando as
+informações quando forem prospects antigos ou clientes. O resultado gerado
+pelo 4C deve alimentar a Plataforma, mostrando quais planos são mais
+indicados para o prospect ou cliente, sempre ocultando valores, de forma que a
+continuidade do atendimento seja realizada pelo Grupo FN fora da plataforma.
+Código Descrição Aprovação Observações
+CM-1
+Acessar as seguintes funcionalidades:
+- Dashboard;
+ - Acompanhamento das etapas do cliente
+- Listagem de prospects;
+- Listagem de clientes;
+- Listagem de empresas.
+Todas as listagens contarão com uma barra
+de busca e filtros.
+CM-2
+Alguns usuários terão uma permissão extra
+de atribuir a outros comerciais quais
+prospects e clientes serão de sua
+responsabilidade. Estes usuários também
+terão acesso as informações de todos os
+prospects e clientes, além de quantos
+prospects e clientes estão na carteira de
+cada comercial.
+Dashboard
+CM-3
+Controlar os indicadores referentes a
+clientes e prospects por meio dos seguintes
+indicadores:
+- Quantidade de prospects atribuídos ao
+usuário;
+- Quantidade de clientes atribuídos ao
+usuário;
+- Quantidade de clientes por contrato;
+- Quantidade de clientes por regime
+tributário;
+- Quantidade de simulações realizadas por
+clientes e pendentes de resposta.
+- Quantidade de simulações realizadas por
+prospects e pendentes de resposta.
+Filtrar por Tempo, Cliente e Prospect.
+No caso do comercial que terá a permissão
+para atribuir prospects e clientes a outro
+comercial, também poderá filtrar as
+informações por usuário comercial.
+CM-4
+Ao clicar em um indicador, ser encaminhado
+para a listagem referente.
+CM-5
+O Comercial com permissão para atribuir
+prospects e clientes a outros comerciais
+também terão os seguintes indicadores:
+- Prospects sem comercial responsável;
+- Clientes sem comercial responsável;
+Estas informações devem aparecer com
+destaque na página se forem diferentes de
+zero.
+Listagem de prospects
+CM-6 Adm-14, Adm-15, Adm-16, Adm-17
+CM-7
+Preencher a simulação para prospects que
+ainda não realizaram.
+Listagem de Clientes
+CM-8 Adm-8, Adm-9, Adm-10
+CM-9
+Visualizar o dashboard em Power BI do
+cliente selecionado.
+Lista de Empresas
+CM-10 Adm-11, Adm-12, Adm-13
+SD – Supervisor de Departamento
+Código Descrição Aprovação Observações
+SD-1
+Gerenciar o onboarding de empresas
+entrantes.
+Dashboard
+SD-2
+Visualizar os indicadores:
+- Quantidade de clientes em onboarding;
+- Quantidade de clientes em onboarding que
+finalizaram menos de 50%;
+- Quantidade de clientes com mais de 50%
+e menos de 100% do onboarding finalizado;
+- Quantidade de onboardings finalizados.
+SD-3
+Filtrar por:
+- Data;
+- Progresso;
+- Tipo de contrato;
+- Regime tributário;
+- Status.
+Lista de clientes
+SD-4
+Visualizar a lista de empresas com as
+informações de:
+- Nome do cliente;
+- Razão Social;
+- Tipo de Contrato;
+- CNPJ;
+- Data inicial do onboarding;
+- Etapa do Onboarding.
+SD-5
+Criar novas etapas de onboarding ou definir
+se o onboarding está encerrado ao
+selecionar uma empresa.
+SD-6
+Definir marcos de entregas para envio de
+notificações ao cliente.
+SD-7
+Aprovar ou não o upload de documentos
+realizados pelo cliente e seus contatos.
+SD-8 Atribuir CS responsável por empresa.
+Listagem de links
+SD-9
+Criar links para upload de documentos na
+plataforma e enviá-los para os
+clientes/empresas e seus contatos, além de
+gerenciar a validade e quais itens serão
+anexados.
+SD-10
+Listar as informações de links enviados,
+com as colunas de:
+- Nome do cliente;
+- Razão Social;
+- CNPJ;
+- E-mail;
+- Último link gerado (com a opção de copiálo);
+- Status do link.
+Também contará com um botão para criar
+novo link.
+SD-11 Editar os anexos de um link selecionado.
+SD-12 Verificar status de upload.
+SD-13
+Criar novo link para a empresa:
+- Selecionar a empresa;
+- Selecionar os contatos que receberão o
+link;
+- Selecionar os documentos que serão
+anexados.
+SD-14 Links inativos não podem ser editados.
+Nossos Serviços
+SD-15 Definir quais serviços devem aparecer em
+destaque para o Cliente.
+SD-16
+GS-15, GS-16 e GS-17 são funcionalidades
+que gerenciam a página de Nossos
+Serviços.
+SD-17 Criar e editar cards com depoimentos de
+outros clientes
+CL – Clientes
+É importante mencionar que um mesmo cliente pode ter mais de um CNPJ, para
+cada CNPJ ele passará por um processo diferente de onboarding.
+ONBOARDING
+Código Descrição Aprovação Observações
+Primeiro acesso / Passo a passo
+CL-1
+Ao acessar o sistema por meio de login, o
+usuário poderá navegar por um tutorial que
+apresentará cada funcionalidade para ele,
+em companhia do mascote do Grupo FN.
+Tela inicial
+CL-2
+Visualizar uma barra de progressão geral,
+relacionada ao progresso geral de
+fechamentos, mostrando sua evolução
+durante o onboarding, referente ao envio de
+documentos para cada fechamento.
+Apresentará também a porcentagem de
+progresso.
+CL-3
+Verificar os fechamentos já finalizados no
+lado esquerdo e os abertos no lado direito,
+para exibir detalhes, clicará no fechamento
+abrindo mais informações. Contará com as
+informações de documentos pendentes para
+upload. Cada card também terá uma barra
+de progressão individual para cada
+fechamento.
+CL-4
+Realizar o upload dos documentos de
+transição por meio de link enviado pelo
+usuário responsável no Grupo FN. O link
+ficará disponível na plataforma para o
+usuário, também será enviado para ele e os
+contatos cadastrados na empresa, via email.
+CL-5
+Alterar de CNPJ na tela inicial pra verificar
+as demais empresas.
+CL-6
+Receber notificações enviadas pelo Grupo
+FN e também parabenizações sempre que
+atingir marcos definidos pelo Supervisor de
+Departamento.
+CL-7
+Contatar via whatsapp o CS responsável
+por meio da plataforma.
+Treinamentos
+CL-8
+Acessar a tela de treinamentos para assistir
+vídeos, ler artigos e Perguntas Frequentes.
+CL-9
+Enviar comentários nos vídeos e artigos, no
+entanto ficarão pendentes de serem
+exibidos ou não.
+CL-10 Visualizar Perguntas Frequentes sobre o
+tema estarão ao lado do vídeo, indicando
+também em qual parte do vídeo a pergunta
+será respondida.
+CL-11 Visualizar o conteúdo e aulas seguintes ao
+lado do vídeo.
+CL-12 Um indicador mostrará se o vídeo já foi
+assistido pelo usuário
+Nossos Serviços
+CL-13 Acessar uma tela apresentando os demais
+serviços oferecidos pelo Grupo FN.
+CL-14 Alguns serviços serão destacados para o
+usuário de acordo com seu perfil.
+Envio de documentos
+CL-15
+Aprender a utilizar a tela de envio de
+documentos ao acessá-la pela primeira vez.
+Será informado da importância desta
+funcionalidade e também o motivo quando
+estiver indisponível (link não gerado ou link
+expirado).
+CL-16 Realizar o upload dos documentos
+especificados.
+CL-17
+Esta tela será apresentada também para os
+demais contatos cadastrados no perfil da
+empresa.
+Encerramento
+CL-18
+Quando todos os documentos forem
+enviados e o supervisor de departamento
+entender que o Onboarding deve ser
+encerrado, o processo terminará.
+PÓS - ONBOARDING
+Código Descrição Aprovação Observações
+Dashboard
+CL-19 Acessar o dashboard, que será
+desenvolvido pelo Grupo FN no Power BI.
+Demais funcionalidades
+CL-20
+Acessar as funcionalidades de:
+- Envio de documentos por meio de link
+disponibilizado pela plataforma;
+- Histórico do Onboarding;
+- Treinamentos;
+- Acesso a tela de Nossos Serviços;
+- Contato com responsável CS;
+- Notificações.
+CL-21
+Acessar demais produtos disponibilizados
+pelo Grupo FN:
+- Portal do Cliente;
+- Sieg;
+- Unicont.
+CS – Sucesso do Cliente
+Código Descrição Aprovação Observações
+CS-1
+Gerenciar os Clientes em fase de
+onboarding e pós onboarding, pode meio
+de:
+- Dashboard;
+- Listagem de clientes;
+- Listagem de empresas;
+- Cadastro e envio de pesquisas de
+satisfação;
+Dashboard
+CS-2
+Visualizar os indicadores:
+- Resultado de pesquisas de satisfação no
+onboardong;
+- Resultado de pesquisas de satisfação de
+clientes fora do onboardong;
+- Quantidade de contatos (contatos reativos
+e contatos proativos);
+- Frequência de contatos (contatos reativos
+e contatos proativos);
+- Churn da carteira do CS.
+Listagem de empresas
+CS-3 Adm-11, Adm-12, Adm-13
+CS-4
+Cadastrar novas informações de
+relacionamento, como Grupo e Dados da
+Saída, por exemplo.
+CS-5
+Extrair relatório em .xlsx contendo as
+informações das empresas e os novos
+dados cadastrados.
+Cadastro e Gestão de Clientes
+CS-6 Adm-8, Adm-9, Adm-10 e CM-9
+Envio de pesquisa de satisfação
+CS-7
+Enviar pesquisas de satisfação para clientes
+em diferentes momentos do onboarding ou
+da jornada em geral
+4. Referências
+1. Mapa Mental;
+2. Reuniões de alinhamento.
+HISTÓRICO DE REVISÕES
+DATA VERSÃO DESCRIÇÃO AUTOR
+10/07/2025 1
+Primeira versão do documento,
+informações sobre Grupo FN, Perfil
+Admin e Prospect
+Fátima
+18/07/2025 2
+Perfil Admin, Onboarding, Prospect,
+Comercial
+Fátima,
+Raniel e
+Ana
+21/07/2025 3
+Perfil Onboarding, Supervisor de
+departamento e Gestão
+Fátima,
+Raniel e
+Ana
+27/07/2025 4 Perfil Comercial, Gestão
+Fátima,
+Raniel e
+Ana
+30/07/2025 5
+Perfil CS, Comercial, Gestão e
+Admin
+Fátima,
+Raniel e
+Ana

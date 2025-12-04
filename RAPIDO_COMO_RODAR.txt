@@ -1,0 +1,37 @@
+===========================================
+  COMO RODAR O PROJETO - RÁPIDO
+===========================================
+
+⚠️ IMPORTANTE: Você DEVE estar na pasta frontend/
+
+1. Abra o PowerShell
+
+2. Navegue até a pasta frontend:
+   cd "C:\Users\xpto\Documents\PROJETO CONTABILIDADE FN\frontend"
+
+3. Instale as dependências (se ainda não instalou):
+   npm install
+
+4. Crie o arquivo .env:
+   - Crie um arquivo chamado .env na pasta frontend
+   - Adicione esta linha:
+     VITE_DIRECTUS_URL=http://localhost:8055
+
+5. Rode o projeto:
+   npm run dev
+
+6. O projeto abrirá em: http://localhost:3000
+
+===========================================
+  ERRO COMUM
+===========================================
+
+Erro: "Missing script: dev"
+
+Solução: Você está na raiz do projeto!
+         Entre na pasta frontend primeiro:
+         cd frontend
+
+===========================================
+
+

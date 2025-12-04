@@ -1,0 +1,763 @@
+Reunião Grupo FN
+Data: 10/06/2025
+Horário: 14:00h às 16:00h
+Participantes:
+Youtan: Ana, Fátima e Raniel
+Grupo FN: Carolina e Raffael
+Tema: Reunião de Discovery
+Resumo Geral
+Durante a primeira reunião de alinhamento, a equipe de Discovery da Youtan
+(Ana Elisa, Fátima e Raniel) e a equipe responsável por direcionar o processo
+pelo Grupo FN (Carolina e Raffael) realizaram o encontro presencial no Parque
+de Inovação Tecnológica de São José dos Campos.
+Foi apresentado o documento de Interface Web, desenvolvido pelo Grupo FN e
+com os principais pontos que devem ser abordados pelo sistema a ser
+desenvolvido.
+O documento foi lido em conjunto durante a reunião, enquanto dúvidas
+relacionadas aos principais usuários que farão uso da plataforma foram
+respondidas. Foi iniciado também o desenvolvimento do mapa mental e
+apresentadas telas de ferramentas já utilizadas pelo Grupo FN no dia a dia, que
+terão integração com a plataforma a ser desenvolvida, proporcionando uma
+experiência mais satisfatória para os clientes.
+
+Reunião Grupo FN
+Data: 24/06/2025
+Horário: 15:00h às 17:00h
+Participantes:
+Youtan: Ana, Fátima e Raniel
+Grupo FN: Raffael
+Tema: Reunião de Discovery
+Resumo Geral
+A reunião focou na discussão do fluxo de usuários da plataforma, separando
+prospect, clientes recorrentes e clientes pontuais, estabelecendo níveis de
+acesso e funcionalidades específicas para cada perfil. Houve um entendimento
+conjunto sobre onde certas informações e funcionalidades devem estar (ex.:
+apresentação institucional fora da área cliente, área de login e simulação). Foi
+identificada a necessidade de automatizar processos comerciais, principalmente
+a simulação de planos, avaliando a possível integração com a ferramenta 4C já
+existente ou o desenvolvimento de lógica interna. Também ficou claro que o
+contato humano continuará essencial para fechamento e ajustes contratuais. A
+equipe definiu priorizar os clientes recorrentes inicialmente e deixar os casos
+pontuais para análise futura.
+Para o fluxo da simulação de planos para prospectos e clientes foi abordada a
+necessidade de questionários configuráveis, configuração flexível de preços e
+planos, construção de dashboards para análise da base e a organização das
+responsabilidades para as próximas reuniões e desenvolvimento.
+Por fim, foi iniciada a criação de mapa mental e documentações para formalizar
+os requisitos levantados.
+Pontos citados por Raffael
+• Esclareceu que a etapa de pré-venda que inclui apresentação
+institucional, vídeos, chat e checklist é para usuários ainda não clientes
+efetivos.
+• Explicou que a apresentação institucional seria acessada fora da área do
+cliente, possivelmente pelo site externo.
+• Confirmou que a área de login e aplicação será acessada apenas por
+clientes efetivos.
+• Apontou que existem clientes pontuais (não recorrentes) que contratam
+produtos avulsos com jornadas específicas distintas dos clientes
+recorrentes.
+• Esclareceu que clientes pontuais demandam uma área específica de
+documentação e acesso ao produto contratado.
+• Informou que atualmente todo contato comercial é humano, sem
+processos automatizados de contratação.
+• Apresentou a ferramenta chamada 4C utilizada para simulação e
+orçamento dos planos, explicando que ela é usada internamente pelo
+comercial e não pelo cliente final.
+• Comentou sobre a importância de considerar exceções para
+determinados tipos de atividades que precisam de atendimento
+personalizado.
+• Reforçou que qualquer alteração de plano realizada pelo cliente seguirá
+com interação comercial para formalização.
+• Indicou que para clientes pontuais e produtos específicos, o processo
+deve ser personalizado e possivelmente contato direto com o comercial.
+• Explicou a necessidade de um sistema configurável com perguntas,
+regras de cálculo e valores base para que o admin possa atualizar
+orçamentos conforme mudanças tributárias e contratos.
+• Apontou que a equipe comercial pode acessar e alimentar dados de leads
+e clientes, separando dados de prospects e clientes na plataforma.
+• Destacou a importância de filtros para análise segmentada da base de
+clientes (por segmento, regime tributário, valor, etc.).
+Pontos citados por Fátima
+• Iniciou a reunião e propôs a organização das informações discutidas em
+um mapa mental e em um documento de requisitos.
+• Questionou sobre o fluxo e os tipos de usuários da plataforma,
+principalmente distinguindo entre usuários clientes efetivos e usuários em
+pré-venda.
+• Abordou a necessidade de definir as etapas da jornada dos usuários,
+incluindo a área de login e diferentes níveis de acesso.
+• Sugeriu que casos de clientes não recorrentes sejam mapeados
+posteriormente, focando inicialmente nos clientes recorrentes.
+• Destacou a importância de entender o funcionamento da ferramenta de
+simulação de planos atual (4C) e a possibilidade de integração ou
+recriação da lógica na nova plataforma.
+• Propôs a criação de questionários configuráveis na plataforma para
+simulações e apontou a necessidade de inserir regras de cálculo e
+fórmulas variáveis para atualização de preços.
+• Sugeriu a organização das configurações de planos, perguntas e cálculos
+orçamentários em áreas específicas dentro do administrador (admin).
+• Questionou sobre criação de usuários para o sistema, dashboards com
+indicadores e sobre os filtros necessários para análise da base clientes.
+Reunião Grupo FN
+Data: 01/07/2025
+Horário: 15:00h às 17:00h
+Participantes:
+Youtan: Ana, Fátima e Raniel
+Grupo FN: Bem-Hur, Carolina, Raffael
+Tema: Reunião de Discovery
+Resumo Geral
+A reunião focou em definir o funcionamento da plataforma para área comercial,
+apontando a necessidade de simulações tanto para clientes e prospects, criação
+de uma lista de exceções para casos que o contato comercial precisa ser manual
+e construção de um painel para que o time comercial acompanhe leads e
+simulações em tempo real. Também foi enfatizada a integração com o sistema
+4C para gestão de prospects e clientes que desejam alterar o plano, garantindo
+melhor controle e automatização no processo comercial, além da inclusão de
+funcionalidades para contato direto via WhatsApp e monitoramento dos prazos
+para respostas comerciais.
+Foi definido que a parametrização e cálculo interno do sistema devem refletir as
+regras do 4C para diminuir dependências externas, será desenvolvido um
+dashboard para consulta rápida das informações principais dos clientes e será
+realizado um planejamento detalhado para o onboarding com timeline visual para
+clientes.
+Pontos citados por Bem-Hur
+• Expressou preocupação em liberar simulação de preços para clientes já
+ativos, para evitar questionamentos sobre valores.
+• Concordou com a criação da lista de exceções apresentada por Raffael.
+• Sugeriu que os leads que preencherem todos os dados da simulação já
+sejam inseridos diretamente no sistema 4C como cards para facilitar
+acompanhamento.
+• Reforçou a necessidade de agilidade no contato comercial para não
+perder oportunidades.
+• Defendeu a ideia de que o painel comercial tenha a atualização do status
+dos leads para melhor gestão.
+• Consultou sobre a possibilidade de acessar contratos em PDF na
+plataforma, mas ressaltou que o acesso a documentos deve ser restrito
+para controle.
+• Ressaltou a importância de ter um botão de contato direto (WhatsApp)
+nas simulações para facilitar comunicação comercial.
+• Reforçou a necessidade de uma pessoa dedicada para distribuir leads
+dentro da equipe comercial para garantir agilidade no atendimento.
+• Apresentou detalhadamente a parametrização da ferramenta 4C,
+explicando os planos digitais (Standard, Premium) e seus critérios de
+precificação.
+• Demonstrou a flexibilidade para criar e adaptar critérios e produtos dentro
+da ferramenta.
+• Explicou o funcionamento dos funis e a integração com outras
+ferramentas de marketing.
+• Mostrou o processo de geração e consulta de propostas e a possibilidade
+de aplicar descontos manuais.
+• Apontou a necessidade de integrar leads e propostas entre o sistema
+próprio e o 4C, minimizando duplicidade.
+• Reforçou a importância de um dashboard para consulta rápida das
+informações principais dos clientes.
+Pontos citados por Raffael
+• Explicou a estrutura de usuários no sistema: administrador, usuários
+comerciais, e usuários que fazem simulações.
+• Defendeu que clientes com login possam fazer simulação para potencial
+venda interna, mas concordou em tratar exceções para evitar problemas
+de orçamento.
+• Propôs a criação de uma lista de exceções para clientes que não devem
+receber orçamento automático, e que comercial entre em contato
+manualmente.
+• Apontou a necessidade de diferentes níveis de permissão para usuários.
+• Pediu validação em duas etapas para usuários com permissões críticas.
+• Propôs um painel de controle para o time comercial acompanhar leads,
+simulações e interações.
+• Reforçou a importância da rapidez no contato comercial após uma
+simulação.
+• Citando possibilidade de exportar prospects cadastrados na plataforma
+para o CRM 4C, otimizando o acompanhamento comercial.
+• Manifestou preocupação em substituir várias ferramentas externas pela
+solução interna para aumentar controle e produtividade.
+• Sugeriu que a configuração de cálculo atualmente realizada no 4C seja
+refletida internamente, reduzindo o risco de dependência excessiva da
+ferramenta para cálculo e gestão.
+• Propôs o uso de status simplificados para o acompanhamento dos leads,
+evitando inflar o projeto.
+• Discutiu formas de exibir informações dos clientes em dashboard com
+filtros de tempo e competência.
+• Explicou que Domínio não possui API aberta e que a extração de dados
+será via acesso direto ao banco de dados.
+Pontos citados por Fátima
+• Questionou e confirmou o funcionamento das simulações para pessoas
+com e sem login na plataforma.
+• Sugeriu a criação de relatórios de auditoria para monitorar alterações no
+sistema.
+• Levantou dúvidas sobre a atribuição de leads e responsabilidade
+comercial na plataforma.
+• Perguntou sobre a funcionalidade da ferramenta na criação dos campos
+e parametrizações.
+• Sugeriu discutir detalhes da API para entender a integração.
+Pontos citados por Carolina
+• Comentou que a plataforma deveria espelhar as informações e
+obrigações atuais, mas que contratos e documentos ficariam hospedados
+em sistemas externos, como o domínio, com links para acesso.
+• Confirmou que não precisaria interagir diretamente com a precificação na
+plataforma.
+• Levantou que o perfil de gestão deve ser restrito quanto à alteração de
+configurações para evitar burocratização.
+• Apontou que os indicadores e auditorias sugeridos são importantes para
+controle do sistema.
+• Sugeriu que o processo de qualificação de leads e funil estivesse
+integrado com o 4C, deixando claro que a plataforma seria uma fonte
+adicional de leads para o CRM.
+• Comentou sobre as demandas atuais da equipe e dificuldade de aumentar
+a frequência das reuniões.
+• Apontou que a equipe ainda está em processo de treinamento e
+adaptação ao sistema.
+• Enfatizou a importância da Camila participar das discussões futuras sobre
+onboarding.
+Pontos citados por Ana
+• Perguntou sobre a existência de uma área pública para simulação fora do
+ambiente do cliente logado.
+• Sugeriu a inclusão de mensagens claras sobre a validade e limite das
+simulações, como a expressão "a partir de" valores.
+• Levantou a possibilidade de acompanhamento da timeline do lead, para
+que o usuário comercial saiba em que etapa do processo está.
+• Indicou a importância de ter um sistema para controle de pendências e
+prazos relacionados ao contato com clientes e propostas.
+• Concordou com a proposta de painel para gestão de leads e controle dos
+contatos realizados.
+• Comentou sobre o processo de desenho das telas, ressaltando que o
+desenvolvimento será colaborativo e ocorrerá em etapas de fidelidade
+crescente, permitindo ajustes frequentes dentro do período de Discovery.
+Reunião Grupo FN
+Data: 08/07/2025
+Horário: 15:00h às 17:00h
+Participantes:
+Youtan: Ana, Fátima e Raniel
+Grupo FN: Camila, Carolina, Raffael
+Tema: Reunião de Discovery
+Resumo Geral
+A equipe discutiu em detalhes o fluxo de onboarding do cliente, integrando a
+linha do tempo com upload e acompanhamento de documentos, estabelecendo
+prazos e justificativas para pendências. Foi enfatizada a importância de um
+ambiente amigável, com tutorial, suporte em vídeos e FAQs, além de canais de
+contato via WhatsApp. O onboarding tem duração média de três meses e deve
+ser visualmente intuitivo, dividido por áreas (Fiscal, Contábil, DP, Legalização),
+facilitando a transição do cliente para a nova contabilidade e o uso da plataforma.
+Foram discutidos formatos visuais, preocupação com documentos prioritários e
+impedimentos, notificações e calendário de impostos, além da melhor forma de
+operacionalizar treinamentos, preferencialmente com vídeos e opção para
+treinamentos ao vivo com agendamento. Houve consenso sobre a necessidade
+de um sistema flexível e configurável que permita alterações futuras sem
+depender de desenvolvedor, privilegiando uma experiência visual simples,
+objetiva e funcional para o cliente e para área de operação.
+De modo geral, a reunião tratou da importância de investir mais tempo e recursos
+agora para evitar custos futuros, o desenvolvimento de uma interface visual
+simples e funcional, e o planejamento de próximas etapas focadas em expandir
+o trabalho para novas áreas do cliente e em melhorar telas visuais.
+Pontos citados por Camila
+• Enfatizou a importância do acompanhamento do cliente durante o
+onboarding, com cobrança de documentação essencial (certificado digital,
+balanços, notas fiscais, etc).
+• Apontou que a linha do tempo precisa ser clara para o cliente acompanhar
+quais documentos foram solicitados, enviados ou ainda estão pendentes.
+• Reforçou a necessidade de integração com o sistema para upload direto
+pelo cliente e análise posterior pela equipe.
+• Sugeriu uma barra geral de progresso além das barras específicas por
+área.
+• Comentou sobre o envio de comunicação inicial (e-mail, WhatsApp) e a
+importância de informar o cliente sobre quem é o seu contato responsável.
+• Expressou preocupação com a troca dinâmica de responsáveis
+operacionais para evitar confusão no atendimento.
+• Indagou sobre a responsabilidade pelos treinamentos e mencionou a
+possibilidade de usar vídeos e agendamento para treinamentos ao vivo.
+• Destacou a importância de alarmes e notificações para lembretes de
+treinamentos e prazos de impostos.
+• Lembrou do calendário de vencimentos de impostos e da necessidade de
+integrá-lo ou apresentá-lo em local adequado.
+• Sugeriu que documentos prioritários sejam destacados visualmente (ex.:
+cores) para facilitar entendimento.
+• Comentou sobre processos paralelos em fechamentos e a
+obrigatoriedade do treinamento para o cliente utilizar a plataforma.
+• Observou que no atendimento atualmente há contato direto com clientes
+para pendências, mas a ferramenta pode ajudar na comunicação.
+Pontos citados por Carolina
+• Apontou a preferência por uma visualização tipo Kanban para a linha do
+tempo no onboarding, com barras de progresso e checklist.
+• Defendeu a ideia de complementar vídeos com perguntas frequentes,
+para atender diferentes perfis de clientes.
+• Contribuiu para a simplificação no acesso à área de atendimento e
+treinamentos.
+• Confirmou que simulações fazem parte da área do cliente e não do
+onboard.
+• Contribuiu explicando que o dashboard deve trazer informações
+relevantes ao cliente conforme o tipo de contrato.
+• Reforçou que a linha do tempo deve ser visual e objetiva,
+preferencialmente em formato de fluxograma ou estilo Trello para facilitar
+o acompanhamento dos ciclos de fechamentos.
+• Apresentou o fluxo de onboard com as fases de boas-vindas,
+implantação, fechamentos e avaliações, detalhando a participação dos
+departamentos (DP, Fiscal, Contábil).
+• Defendeu que o sistema deve ser mais informativo do que operacional
+para o cliente, privilegiando visão geral sobre detalhes extensivos.
+Pontos citados por Raffael
+• Esclareceu a necessidade da linha do tempo no dashboard do cliente com
+acompanhamento da implantação (onboarding) em até três meses.
+• Definiu que o onboarding deve mostrar status, documentos pendentes,
+com opção de justificativa para documentos não disponíveis.
+• Sugeriu a integração da linha do tempo com uploads e análises de
+documentos, com indicadores visuais e prazos.
+• Comentou sobre contatos através de WhatsApp para atendimento geral e
+consultores específicos.
+• Propôs que os treinamentos fossem divididos por tipo, separados entre
+treinamentos de sistema e treinamentos técnicos específicos (fiscal,
+pessoal, contábil).
+• Destacou importância de simplificar o suporte ao cliente com conteúdo
+acessível (vídeos e perguntas frequentes).
+• Propôs que treinamentos sejam inicializados com vídeos, com opção de
+agendamento para treinamentos ao vivo, considerando dias e horários
+fixos.
+• Reforçou a importância da linha do tempo como prioridade para
+desenvolvimento, sugerindo levantamento de imagens prototipadas e
+visualizações para alinhamento.
+• Sugeriu sistema configurável para a linha do tempo e fluxos de tarefas
+para adaptação futura sem necessidade de desenvolvedor.
+• Definiu que treinamentos gravados e ao vivo gerariam certificados e/ou
+comprovantes para liberar avanço na linha do tempo.
+• Demonstrou o funcionamento de uma ferramenta de fluxo de tarefas
+interna e propôs adaptar para o fluxo configurável do onboarding.
+• Comentou que, apesar de ser mais trabalhoso desenvolver algo mais
+completo agora, isso evitará dores de cabeça futuras, economizando
+dinheiro em alterações posteriores.
+• Defendeu que o contato inicial seja visual, simples e gráfico, e que o
+detalhamento das informações apareça ao clicar na barra.
+Pontos citados por Ana
+• Concordou com o uso de um tutorial interativo para o primeiro acesso do
+cliente, mencionou que o mascote poderia ajudar nas explicações.
+• Sugeriu filtros para mostrar apenas pendências nos cards de documentos
+após a entrada inicial dos documentos.
+• Perguntou sobre formatos dos treinamentos, destacando a importância de
+incluir vídeos e materiais escritos (FAQs) para diferentes perfis de
+clientes.
+• Participou das discussões sobre a organização da linha do tempo e
+treinamentos.
+• Apresentou um exemplo de barra de progresso com documentação e
+cronologia para alinhamento da ideia.
+• Comentou sobre a possibilidade de criação de campos novos no sistema,
+destacando que ajustes são possíveis, embora envolvam complexidade
+maior.
+• Demonstrou a importância da comunicação visual para validar o que a
+equipe deseja e para ajustes na usabilidade.
+Pontos citados por Fátima
+• Coordenou a reunião, compartilhou o mapa mental para alinhamento.
+• Reforçou necessidade de organizar o fluxo de onboarding e dashboard
+para clientes.
+• Guiou a discussão sobre a interface e funcionalidades do sistema, anotou
+sugestões.
+• Propôs a criação de tutorial/interativo para o primeiro acesso dos clientes.
+• Rrevisou tópicos relacionados às simulações, confirmando que esta área
+não faz parte do onboard, mas sim da área do cliente.
+• Questionou sobre as informações do dashboard, destacando a
+necessidade de linhas do tempo e outras informações.
+• Sugeriu a inclusão de um campo para o cliente enviar dúvidas antes dos
+treinamentos agendados.
+• Reconheceu a complexidade do sistema configurável, mas indicou que
+ajustes podem ser feitos.
+Reunião Grupo FN
+Data: 15/07/2025
+Horário: 15:00h às 17:00h
+Participantes:
+Youtan: Ana, Fátima e Raniel
+Grupo FN: Camila, Carolina e Raffael
+Tema: Reunião de Discovery
+Resumo Geral
+Em geral, a reunião focou na apresentação do protótipo do sistema de
+onboarding, definindo funcionalidades relativas à experiência do usuário cliente
+e interno, organização das telas, duração e flexibilização do processo, tipos de
+usuários e níveis de acesso, gestão de documentos e treinamentos, além da
+comunicação via notificações e canais integrados como WhatsApp. Também
+foram discutidas questões de compartilhamento de conteúdo, controle de acesso
+e avaliações nos treinamentos, tudo visando facilitar o processo e melhorar a
+experiência do cliente durante o onboarding.
+Pontos citados por Camila
+• Comentou sobre solução semelhante usada para RH, com link direto para
+pasta no servidor, facilitando recebimento de documentos na admissão.
+• Mencionou que o cliente pode enviar documentos via WhatsApp, o que
+gera necessidade de manter um canal único e integrado.
+• Levantou dúvidas sobre o tempo de validade do link e formas de envio
+dos documentos.
+• Destacou que o cliente pode confundir setores (fiscal e contábil), então o
+sistema deve agrupar documentos facilmente para o usuário.
+• Questionou sobre a visualização de documentos e fechamentos em
+grupos com várias empresas.
+• Comentou sobre a usabilidade do menu nas versões mobile e web.
+Pontos citados por Carolina
+• Realçou que prefere o menu lateral na versão web, por ser mais intuitivo
+e prático.
+• Sugeriu que o seletor de empresas fique próximo ao nome do usuário,
+facilitando a troca entre CNPJs.
+• Comentou que para versão mobile o menu inferior pode ser mais
+apropriado, considerando a navegação por toque.
+• Apontou que enviará o documento com as telas para a equipe e colherá
+feedbacks internos da equipe de marketing e outros colegas.
+• Comentou sobre a necessidade de downloads financeiros dentro do
+sistema.
+Pontos citados por Raffael
+• Comentou que ainda não há definição clara do conteúdo exato do
+dashboard e informou sobre a necessidade de trazer pessoas do time
+comercial para colaborar na definição.
+• Esclareceu sobre a duração padrão do onboard (três meses) e a
+possibilidade de extensão conforme o desempenho do cliente.
+• Destacou que o supervisor e líderes de departamento são responsáveis
+por avaliar e fazer a transição do cliente do onboard para operação.
+• Explicou que haverá diferentes tipos de usuários internos e clientes com
+diferentes níveis de acesso e que isso será definido posteriormente.
+• Sugeriu uma hierarquia de usuários e discutiu sobre a necessidade de
+definir claramente as permissões.
+• Comentou sobre a importância do contato direto via WhatsApp e apontou
+a necessidade de um canal mais ágil para vendas versus atendimento
+geral.
+• Destacou que documentos solicitados seguem lista padrão, com
+possíveis variações por segmento da empresa.
+• Reforçou que o sistema deve permitir o cliente justificar a ausência de
+documentos quando aplicável.
+• Explicou que documentos de transição da contabilidade poderão ser
+recebidos via link específico no sistema.
+• Falou sobre a definição dos tipos de documentos que o cliente pode
+enviar e as funcionalidades para organização desses documentos.
+• Comentou sobre sistemas complementares usados para apresentações
+e relatórios internos do escritório.
+• Apresentou e compartilhou um exemplo de sistema (Sieg IR) para testes
+de envio e gestão de documentação para Imposto de Renda.
+• Explicou a funcionalidade desejada para o link de envio de documentos
+para clientes e contabilidade, buscando um processo único e integrado
+para evitar envio duplicado por canais não oficiais.
+• Comentou sobre a possibilidade da integração com OneDrive ou outro
+sistema para armazenamento automático dos documentos.
+• Destacou a importância de ter um dashboard com cards informativos,
+gráficos e indicadores para o cliente, exemplificando com o vídeo do
+sistema Sieg.
+• Defendeu remover opções de upload dispersas para facilitar o controle
+dos documentos enviados.
+• Esclareceu o funcionamento multiusuário e multiempresa para o sistema,
+explicando a necessidade do usuário poder trocar entre empresas no
+ambiente.
+• Explicou o fluxo do cadastro e vinculação de usuários às empresas.
+• Comentou sobre o controle por CNPJ nos formulários e contratos,
+evitando confusão em grupos de empresas.
+• Sublinhou a importância de barras e menus fixados para melhor
+usabilidade.
+Pontos citados por Ana
+• Questionou sobre a possibilidade de compartilhamento dos vídeos e
+apresentou ideia de incluir um vídeo de boas-vindas apresentando o
+treinamento.
+• Apontou a ideia de mostrar a porcentagem de visualização dos vídeos
+como barra de progresso.
+• Fez observações sobre o papel dos diferentes usuários no sistema e as
+permissões que terão.
+Pontos citados por Fátima
+• Questionou sobre quem será responsável por definir o término do onboard
+para cada cliente.
+• Perguntou sobre qual usuário será responsável por subir vídeos no
+sistema.
+• Ressaltou a possibilidade de enviarmos notificações pelo WhatsApp
+sobre reuniões agendadas.
+• Participou da discussão sobre a funcionalidade de envio de documentos
+via link, questionando limites e custos envolvidos.
+• Reforçou a importância de pesquisar custos e detalhes técnicos sobre
+integrações com Microsoft e armazenamento.
+• Registrou no mapa mental os fluxos discutidos, como a linha do tempo do
+onboarding, envio de documentos de transição, certificados digitais e
+fechamentos.
+Pontos citados por Raniel
+• Contribuiu afirmando a possibilidade de notificações via WhatsApp e
+confirmou que a funcionalidade para tal é viável.
+• Esclareceu que não é possível bloquear a ordem de visualização dos
+vídeos para o cliente, permitindo que ele assista na sequência que
+desejar.
+• Comentou sobre a questão da organização dos tipos de documentos.
+• Apoiou a ideia da integração com Google ou OneDrive, ressaltando
+possíveis limitações de espaço e configuração de tempo para links de
+envio.
+• Sugere validar formatos e regras de documentos aceitos para upload (ex:
+somente PDF).
+• Comentou que o sistema pode barrar arquivos que não estejam no
+formato correto.
+• Participou confirmando questões técnicas de armazenamento e
+integração.
+Reunião Grupo FN
+Data: 22/07/2025
+Horário: 15:00h às 17:00h
+Participantes:
+Youtan: Ana, Fátima e Raniel
+Grupo FN: Raffael e Thiago
+Tema: Reunião de Discovery
+Resumo Geral
+Na reunião, os participantes discutiram principalmente a estrutura e as
+funcionalidades dos dashboards para diferentes perfis de usuários,
+especialmente para gestores e clientes. Foi apresentado o conceito de dois tipos
+de dashboards: um mais simplificado para o usuário final (cliente), trazendo
+informações básicas e relevantes como faturamento, carga tributária total,
+evolução de faturamento e indicadores fiscais, e outro mais detalhado, voltado
+para a gestão interna da empresa, com capacidade de personalização e
+configuração de planos, treinamentos, artigos e comentários. Também foi
+discutida a viabilidade técnica da integração desses dashboards utilizando o BI
+(Business Intelligence), com ênfase na facilidade de manutenção e atualização,
+além das dificuldades relacionadas à personalização para diferentes regimes
+tributários, e cuidados para evitar excesso de complexidade no desenvolvimento
+e futuras manutenções.
+Foi discutido sobre a importância do controle sobre a validade dos links,
+sugerindo que eles tenham um prazo de expiração e possam ser recriados ou
+atualizados conforme necessidade, mas sem permitir múltiplos links ativos
+simultaneamente para o mesmo usuário, para evitar erros. Também discutiram
+a necessidade de um painel de histórico para facilitar o gerenciamento dos links
+criados e das documentações enviadas. Sobre a tela de upload de documentos,
+foi concluído que essa funcionalidade será feita diretamente pelo link, e não
+dentro da plataforma com login, para garantir acessibilidade a terceiros. Por fim,
+foram mencionadas outras funcionalidades como a exibição de treinamentos em
+vídeo para usuários, ajustes na área de serviços e planos sem valores explícitos,
+e a importância de uma interface intuitiva para facilitar o uso tanto pelos clientes
+quanto pela equipe interna.
+Pontos citados por Raffael
+• Comentou as necessidades de dashboards para clientes e para gestão,
+explicando as diferenças entre eles.
+• Apontou as informações essenciais que gostaria de ter nos dashboards:
+quantidade de funcionários ativos, folha de pagamento, encargos sociais,
+carga tributária, evolução de faturamento e impostos.
+• Mencionou a preocupação com a manutenção e a segurança da solução,
+especialmente sobre alterações no BI.
+• Explicou as dificuldades que a reforma tributária pode causar para
+atualizações nas telas.
+• Defendeu que o dashboard deve apresentar informações consolidadas
+(ex. carga tributária total), para evitar problemas com regime tributário.
+• Pediu para deixar o formato do dashboard ainda em aberto para decisão
+futura e reforçou a necessidade de evitar manutenções muito custosas.
+• Comentou sobre a importância da visualização gráfica da evolução, para
+que o cliente perceba o crescimento ou estabilidade de faturamento
+versus carga tributária.
+• Informou que o aplicativo mobile pode ter limitações para dashboards
+complexos, ressaltando a necessidade de adaptações na visualização.
+• Validou funcionalidades importantes como botões de ação posicionados
+no ambiente mobile.
+• Explicou detalhadamente o uso do link para envio de documentos por
+terceiros (contabilidades anteriores), destacando que esses terceiros não
+terão acesso à plataforma.
+• Definiu regras importantes, como a limitação de criação de um link único
+por usuário, possibilidade de edição e reenvio do link.
+• Propôs melhorias para a tela de histórico, transformando-a em painel de
+controle com botões para ações como editar, excluir e reenviar links.
+• Abordou a importância da confirmação de envio e prevenção de erros
+humanos no processo de criação do link.
+• Explicou os diferenciais entre documentos de transição e documentos de
+fechamento, sugerindo remoção de telas desnecessárias.
+• Comentou sobre a necessidade de filtros e segmentação dos documentos
+por departamento.
+• Apontou que o link deve funcionar como uma página web de upload, não
+como um sistema de pastas tradicional.
+• Destacou a importância de permitir que o usuário possa remover e
+reenviar documentos antes do fechamento do link.
+• Definiu que o controle final da documentação será manual.
+• Comentou sobre a seção de planos e simuladores, sugerindo formato
+mais publicitário e regramento para orçamentos e agendamento de
+reuniões.
+• Comentou sobre a carga tributária, explicando impostos sobre
+faturamento e encargos sociais, sugerindo organização dessas
+informações entre departamentos de pessoal e fiscal.
+• Ressaltou que informações contábeis detalhadas devem ficar restritas à
+área de gestores.
+• Propôs ter o regime tributário visível no dashboard como informativo.
+• Indicou que o portal do cliente será o local para acesso a documentos,
+folha de pagamento, solicitações e notas fiscais.
+• Sugeriu inclusão de botão de acesso rápido ao WhatsApp para contato
+direto do cliente.
+• Mencionou a importância da área de serviços e treinamentos sempre
+visíveis para o cliente.
+• Falou sobre gestão de notificações via sininho e possível integração com
+WhatsApp.
+Pontos citados por Thiago
+• Apresentou telas do sistema atual para funcionários e informações fiscais
+que podem ser usadas como referência.
+• Sugere simplificar os dashboards para o cliente com informações básicas
+de negócio, como faturamento, carga tributária, quantidade de
+funcionários e folha de pagamento.
+• Destacou a possibilidade de segmentar informações em abas específicas
+(fiscal, demográfico, contábil).
+• Ressaltou que a demanda do BI seria uma outra etapa e que haveria
+necessidade de desenvolvimento para permitir ao cliente fazer alterações
+no BI.
+• Mencionou que o dashboard poderia ter filtros por período e exemplificou
+dados que poderiam ser apresentados de forma simples e segura.
+• Concordou com a necessidade de simplificações para o mobile e
+destacou a relevância da atualização dos dados em tempo real.
+• Destacou a ideia de ter um checklist para gestão dos documentos e
+atividades.
+Pontos citados por Ana
+• Perguntou sobre possíveis filtros adicionais e opções de organização dos
+cards.
+• Propôs a criação de telas para configuração de documentos padrão e
+personalização do link.
+• Sugeriu alterar a ordem e disposição das informações na tela para
+melhor usabilidade.
+• Levantou questionamentos sobre telas de upload e interação do usuário
+com o link.
+• Reforçou a necessidade de manter o menu "Nosso Serviços" sempre
+visível com destaque para fácil navegação.
+• Sugeriu que as notificações no sininho sejam detalhadas para melhor
+visualização e uso.
+• Disponibilizou-se para enviar atualizações e acelerar produção das telas.
+Pontos citados por Fátima
+• Reforçou os prazos do projeto, destacando que a entrega final será no dia
+5.
+• Questionou dúvidas sobre permissões de edição e criação dos planos no
+sistema.
+• Comentou sobre a possibilidade de filtros únicos ou múltiplos no
+dashboard.
+• Levantou a questão da manutenção e integração do dashboard com BI.
+• Sugeriu deixar os requisitos bem mapeados para que o time possa
+escolher a melhor solução para o dashboard.
+• Acompanhou as discussões e esclareceu dúvidas sobre o funcionamento
+do link para envio de documentos.
+• Reforçou que o link será acessado externamente, sem necessidade de
+login na plataforma.
+• Validou que a interface de upload dentro da plataforma não será
+necessária, pois o envio será feito pelo link.
+• Questionou se o dashboard seria o mesmo para todos os tipos de
+contrato, ficando definido que varia conforme regime tributário.
+• Reforçou que clientes pontuais não serão foco inicial.
+• Destacou a necessidade de botões e acessos para cliente dentro do
+portal, alinhando terminologia ao que o cliente entende.
+• Indicou que a área de notificações será importante e deve ser gerenciável
+para disparo de mensagens ao cliente.
+Pontos citados por Raniel
+• Confirmou a viabilidade de integrar dashboards em BI no sistema,
+destacando que a manutenção do vínculo é simples.
+• Explicou que soluções para visualização de dashboards no mobile
+geralmente forçam a visualização em modo horizontal para melhor leitura.
+• Reforçou que o vínculo do BI ao sistema pode ser embutido sem parecer
+externo.
+• Destacou que a manutenção do BI é geralmente feita pelo cliente final.
+• Validou as sugestões quanto à criação de perfis padrões para
+documentos e personalizações.
+• Apontou que a limitação para gerar novo link enquanto o atual estiver ativo
+é viável tecnicamente.
+• Sugeriu que o link pode ser encerrado automaticamente após prazo ou
+conclusão da documentação.
+• Comentou sobre a possibilidade de reativar ou renovar links e possibilitar
+a criação de links derivados para continuidade do processo.
+• Indicou que a gestão técnica da validade do link e opções de extensão
+devem ser alinhadas com o time de desenvolvimento.
+• Destacou que o envio e organização dos documentos podem envolver
+compactação ou separação e que é tema para maior estudo.
+Reunião Grupo FN
+Data: 29/07/2025
+Horário: 15:00h às 17:00h
+Participantes:
+Youtan: Ana, Fátima e Raniel
+Grupo FN: Carolina e Raffael
+Tema: Reunião de Discovery
+Resumo Geral
+Na reunião, a equipe apresentou as telas atualizadas do sistema, incluindo
+funcionalidades como notificações para clientes, visualização de treinamentos,
+upload de documentos e criação e gerenciamento de links para envio de
+documentos. Houve uma demonstração detalhada das novas interfaces,
+destacando a organização dos fechamentos pendentes e concluídos, além da
+facilidade de uso para o cliente e para o gestor. Também foi discutida a estrutura
+de cadastro dos usuários e clientes, reforçando que o cadastro deve ser
+automático a partir de sistemas já existentes como o domínio, para evitar
+duplicidade e complexidade no processo.
+A equipe definiu os perfis de usuários que terão acesso às funcionalidades,
+estabelecendo que o cadastro de clientes poderá ser feito por diferentes áreas
+como comercial, sucesso do cliente e gestão.
+Foram abordadas as permissões e responsabilidades dos usuários,
+especialmente no que tange à atribuição e transferência de responsabilidades
+dentro das carteiras de clientes, no contexto do perfil sucesso do cliente (CS).
+Ficou decidido que somente usuários com perfil de supervisão terão autorização
+para gerenciar e transferir essas responsabilidades, para evitar erros
+operacionais. Também foi debatida a necessidade de uma dashboard para o CS
+acompanhar pesquisas de satisfação, contatos com clientes e indicadores de
+retenção, com destaque para a eliminação do uso de planilhas externas através
+da integração dessas funcionalidades no sistema. Por fim, discutiu-se a inclusão
+de campos complementares no cadastro das empresas para informações de
+relacionamento e a geração de relatórios customizáveis.
+Pontos citados por Carolina
+• Comentou sobre o processo de prospecção e transformação em cliente,
+destacando que o cadastro fica sob responsabilidade do time de
+onboarding.
+• Ressaltou que o processo atual não deve ser um CRM completo, mas sim
+um fluxo de onboard simplificado.
+• Indicou que o perfil CS tem funções parecidas com o comercial, mas foca
+mais no relacionamento com o cliente, acompanhamento de etapas e
+pesquisas de satisfação.
+• Apontou que atualmente a pesquisa de satisfação é feita via Google
+Forms, mas sugeriu que o sistema possa incluir funcionalidades próprias
+para criar, enviar e acompanhar pesquisas de satisfação.
+• Destacou que CS precisa de um dashboard simples para acompanhar
+indicadores como número de atendimentos, contatos proativos, retenção
+de clientes e resultados das pesquisas.
+• Comentou que a atribuição de clientes para CS geralmente é feita no
+onboard, e que a Camila hoje faz essa gestão, porém ressaltou que isso
+é baseado numa planilha e que seria ideal ter essa gestão dentro do
+sistema.
+• Compartilhou a planilha usada para acompanhamento e a necessidade
+de uma visualização das empresas que contemple dados do Domínio e
+campos adicionais preenchidos manualmente como classificações
+(exemplo: empresa Premium), produtos contratados, gestor de conta e
+sucesso do cliente.
+• Reforçou a importância de filtros e exportação de dados para facilitar o
+trabalho do CS.
+• Concordou com as propostas de distribuir permissões para supervisores
+e que o sistema fique flexível para gestão dos responsáveis pelas
+carteiras.
+Pontos citados por Raffael
+• Apontou para uso do Power BI para dashboards de clientes e gestores,
+destacando que a conexão com o sistema contábil trará os dados.
+• Explicou que a manutenção do Power BI será mais simples e econômica
+do que via desenvolvimento web tradicional.
+• Definiu que o perfil admin terá controle e configuração dos dashboards.
+• Esclareceu que as informações trazidas do Domínio são apenas das
+empresas, e os usuários serão cadastrados manualmente.
+• Definiu que o cadastro de empresa e usuário são tabelas distintas e que
+o usuário pode ser vinculado a várias empresas por meio de uma interface
+com filtro e campos de pesquisa por CNPJ ou razão social.
+• Apontou a necessidade de uma tela/painel para visualizar e buscar
+informações das empresas cadastradas.
+• Apresentou a importância de ferramentas para transferir
+responsabilidades em lote (ex.: carteiras de clientes) para usuários
+diferentes, para facilitar a gestão.
+• Alertou sobre o cuidado em relação à permissão para modificar
+responsabilidades, limitando essa função a usuários de maior nível
+(supervisores) para evitar erros ou alterações indevidas.
+• Explicou que as informações adicionais de relacionamento que o CS usa
+podem ser incluídas como campos complementares no cadastro das
+empresas.
+Pontos citados por Ana
+• Apresentou as telas alteradas e novas funcionalidades, como:
+o Tela de treinamentos com notificação e publicidades.
+o Gestão de upload de documentos pelo cliente com autenticação e
+agrupamento.
+o Tela de gestão de onboard para criação, alteração e exclusão de
+cards.
+o Ferramentas para criação, consulta, envio e personalização de
+links para documentos.
+• Esclareceu funcionamento detalhado dessas telas e respondeu dúvidas.
+• Apoiou a ideia de que a atribuição de permissões para gestão de
+responsabilidades tem mais sentido do que a alteração formal de cargos.
+•
+Pontos citados por Fátima
+• Iniciou a reunião com confirmação de presenças e alinhamentos iniciais.
+• Esclareceu dúvidas relacionadas à segurança, usuários e perfis de
+acesso.
+• Apoiou a adoção da solução via Power BI para dashboards.
+• Indicou que o cadastro de clientes e empresas deve ser mapeado.
+• Iniciou a discussão sobre o cadastro e gestão de clientes.
+• Questionou sobre o perfil CS (Customer Success) e sua participação no
+sistema.
+• Propôs que a atribuição das responsabilidades do Supervisor de
+Departamento seja uma permissão e não vinculada a um cargo fixo, para
+maior flexibilidade.
+Pontos citados por Raniel
+• Validou brevemente as tecnologias de gráficos e bibliotecas para o
+desenvolvimento dos dashboards.
+• Reforçou que há soluções prontas para personalização de gráficos.
+• Validou a viabilidade técnica de configurar atualizações frequentes e
+automáticas dos dados das empresas via plugin, garantindo a
+sincronização com o domínio.
+• Indicou que a atualização automática da base de empresas por meio de
+conexão constante ao domínio é possível e prática.
+• Completou que a gestão de responsabilidades vinculadas à plataforma
+provavelmente não será possível por API, sugerindo que o controle
+precisa ser interno ao novo sistema.
+• Concordou que a atribuição de permissões é mais fácil de controlar e
+administrar do que alterar cargos.

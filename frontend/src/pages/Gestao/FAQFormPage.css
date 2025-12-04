@@ -1,0 +1,8 @@
+.faq-form-page {
+  padding: var(--spacing-xl);
+  min-height: calc(100vh - 64px);
+}
+
+/* Reutiliza estilos de ClienteFormPage.css */
+
+

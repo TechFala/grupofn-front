@@ -1,0 +1,15 @@
+.video-form-page {
+  padding: var(--spacing-xl);
+  min-height: calc(100vh - 64px);
+}
+
+.file-info {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-top: var(--spacing-xs);
+  font-style: italic;
+}
+
+/* Reutiliza outros estilos de ClienteFormPage.css */
+
+

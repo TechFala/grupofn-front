@@ -1,0 +1,52 @@
+.notificacao-form-page {
+  padding: var(--spacing-xl);
+  min-height: calc(100vh - 64px);
+}
+
+.mensagens-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.mensagens-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.mensagem-item {
+  padding: var(--spacing-lg);
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--bg-tertiary);
+}
+
+.mensagem-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.mensagem-numero {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.mensagem-fields {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--spacing-md);
+}
+
+@media (max-width: 768px) {
+  .mensagem-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reutiliza outros estilos de ClienteFormPage.css */
+
+

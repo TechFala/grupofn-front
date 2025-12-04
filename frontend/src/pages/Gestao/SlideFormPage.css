@@ -1,0 +1,61 @@
+.slide-form-page {
+  padding: var(--spacing-xl);
+  min-height: calc(100vh - 64px);
+}
+
+.slide-form-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--spacing-xl);
+}
+
+.preview-card {
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: var(--spacing-xl);
+  height: fit-content;
+}
+
+.preview-title {
+  font-size: 1.125rem;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-lg);
+}
+
+.preview-container {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+}
+
+.preview-slide {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.preview-texto-titulo,
+.preview-texto-descricao {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+@media (max-width: 968px) {
+  .slide-form-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .preview-card {
+    position: static;
+  }
+}
+
+/* Reutiliza outros estilos de ClienteFormPage.css */
+
+

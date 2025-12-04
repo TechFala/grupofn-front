@@ -1,0 +1,19 @@
+.usuarios-list-page {
+  padding: var(--spacing-xl);
+  min-height: calc(100vh - 64px);
+}
+
+.permissoes-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+/* Reutiliza estilos de ClientesListPage.css */
+.usuarios-list-page .page-header,
+.usuarios-list-page .filtros-card,
+.usuarios-list-page .table-card {
+  /* Mesmos estilos */
+}
+
+

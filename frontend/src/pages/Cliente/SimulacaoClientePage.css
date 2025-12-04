@@ -1,0 +1,13 @@
+.simulacao-cliente-page {
+  padding: var(--spacing-xl);
+  min-height: calc(100vh - 64px);
+}
+
+.final-actions {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+/* Reutiliza estilos de SimulacaoComercialPage.css */
+
+

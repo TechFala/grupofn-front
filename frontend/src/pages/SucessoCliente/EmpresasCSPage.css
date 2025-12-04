@@ -1,0 +1,8 @@
+.empresas-cs-page {
+  padding: var(--spacing-xl);
+  min-height: calc(100vh - 64px);
+}
+
+/* Reutiliza estilos de ClientesListPage.css */
+
+

@@ -1,0 +1,14 @@
+.depoimento-form-page {
+  padding: var(--spacing-xl);
+  min-height: calc(100vh - 64px);
+}
+
+.avaliacao-preview {
+  font-size: 1.5rem;
+  margin-top: var(--spacing-xs);
+  text-align: center;
+}
+
+/* Reutiliza outros estilos de ClienteFormPage.css */
+
+

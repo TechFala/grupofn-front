@@ -1,0 +1,27 @@
+.pesquisa-satisfacao-form-page {
+  padding: var(--spacing-xl);
+  min-height: calc(100vh - 64px);
+}
+
+.clientes-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--bg-tertiary);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.cliente-empresa {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  display: block;
+  margin-top: var(--spacing-xs);
+}
+
+/* Reutiliza outros estilos de ClienteFormPage.css */
+
+

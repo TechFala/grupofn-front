@@ -1,0 +1,17 @@
+.empresas-list-page {
+  padding: var(--spacing-xl);
+  min-height: calc(100vh - 64px);
+}
+
+.table-select-all {
+  display: flex;
+  align-items: center;
+}
+
+.table-select-all .checkbox-label {
+  margin: 0;
+}
+
+/* Reutiliza outros estilos de ClientesListPage.css */
+
+

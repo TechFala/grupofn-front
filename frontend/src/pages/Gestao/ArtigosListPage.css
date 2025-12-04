@@ -1,0 +1,71 @@
+.artigos-list-page {
+  padding: var(--spacing-xl);
+  min-height: calc(100vh - 64px);
+}
+
+.artigos-container {
+  margin-top: var(--spacing-xl);
+}
+
+.artigos-table {
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.artigos-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.artigos-table thead {
+  background-color: var(--bg-secondary);
+}
+
+.artigos-table th {
+  padding: var(--spacing-md);
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--bg-tertiary);
+}
+
+.artigos-table td {
+  padding: var(--spacing-md);
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--bg-tertiary);
+}
+
+.artigos-table tbody tr:hover {
+  background-color: var(--bg-secondary);
+}
+
+.visualizacoes-count {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.table-actions {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+@media (max-width: 968px) {
+  .artigos-table {
+    overflow-x: auto;
+  }
+  
+  .artigos-table table {
+    min-width: 800px;
+  }
+}
+
+
