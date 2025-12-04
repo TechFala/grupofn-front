@@ -30,10 +30,10 @@ const PublicHeader = () => {
           <div className="public-header-logo">
             <Link to="/">
               <img 
-                src="/Camada_1-2-300x78.webp" 
+                src="/Camada_1-2.webp" 
                 alt="Grupo FN"
                 onError={(e) => {
-                  e.target.src = "/logo-fn.svg";
+                  e.target.src = "/Camada_1-2.webp";
                 }}
               />
             </Link>

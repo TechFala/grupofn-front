@@ -10,7 +10,7 @@ const LoadingSpinner = ({ size = 'medium', fullScreen = false, message = 'Carreg
       <div className="loading-content">
         {showLogo && (
           <img 
-            src="/logo-fn.svg" 
+            src="/Camada_1-2.webp" 
             alt="Grupo FN" 
             className="loading-logo" 
           />

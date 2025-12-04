@@ -7,7 +7,7 @@ const Header = ({ user, onLogout, onProfileClick }) => {
       <div className="header-container">
         <div className="header-left">
           <div className="logo">
-            <img src="/logo-fn.svg" alt="Grupo FN" className="logo-img" />
+            <img src="/Camada_1-2.webp" alt="Grupo FN" className="logo-img" />
             <span className="logo-text">Grupo FN</span>
           </div>
         </div>
