@@ -8,12 +8,16 @@ const Sidebar = ({ menuItems, isOpen, onToggle }) => {
   return (
     <>
       <div className={`sidebar-overlay ${isOpen ? 'active' : ''}`} onClick={onToggle}></div>
-      <aside className={`sidebar ${isOpen ? 'open' : ''}`}>
+      <aside className={`sidebar ${isOpen ? 'open' : 'collapsed'}`}>
         <div className="sidebar-header">
-          <h2 className="sidebar-title">Menu</h2>
-          <button className="sidebar-close" onClick={onToggle}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+          {isOpen && <h2 className="sidebar-title">Menu</h2>}
+          <button 
+            className="sidebar-close" 
+            onClick={onToggle}
+            aria-label="Fechar menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </button>
         </div>

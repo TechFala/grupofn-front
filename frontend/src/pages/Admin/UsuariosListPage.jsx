@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { usuariosService } from '../../services/api';
+import api from '../../services/api';
 import './UsuariosListPage.css';
 
 const UsuariosListPage = () => {
@@ -18,17 +19,59 @@ const UsuariosListPage = () => {
     const fetchUsuarios = async () => {
       setLoading(true);
       try {
+        // Adm-6: Filtrar por setor, status e permissões
         const filter = {};
+        
         if (filtros.status && filtros.status !== 'todos') {
           filter.status = { _eq: filtros.status };
         }
         
+        // Filtrar por role (setor/permissão)
+        if (filtros.setor) {
+          // Buscar role por nome
+          const rolesRes = await api.get('/roles', {
+            params: {
+              filter: { name: { _eq: filtros.setor } },
+              fields: ['id']
+            }
+          });
+          if (rolesRes.data.data && rolesRes.data.data.length > 0) {
+            filter.role = { _eq: rolesRes.data.data[0].id };
+          }
+        }
+        
+        if (filtros.permissao) {
+          // Se já não filtrou por setor, buscar role por nome
+          if (!filtros.setor) {
+            const rolesRes = await api.get('/roles', {
+              params: {
+                filter: { name: { _eq: filtros.permissao } },
+                fields: ['id']
+              }
+            });
+            if (rolesRes.data.data && rolesRes.data.data.length > 0) {
+              filter.role = { _eq: rolesRes.data.data[0].id };
+            }
+          }
+        }
+        
         const response = await usuariosService.listar({
-          fields: ['id', 'first_name', 'last_name', 'email', 'role', 'status'],
+          fields: ['id', 'first_name', 'last_name', 'email', 'role.id', 'role.name', 'status'],
           filter: Object.keys(filter).length > 0 ? filter : undefined
         });
         
-        const usuariosData = response.data.data || [];
+        let usuariosData = response.data.data || [];
+        
+        // Filtrar por busca (nome ou email) no frontend
+        if (filtros.busca) {
+          const buscaLower = filtros.busca.toLowerCase();
+          usuariosData = usuariosData.filter(u => {
+            const nome = `${u.first_name || ''} ${u.last_name || ''}`.trim().toLowerCase();
+            const email = (u.email || '').toLowerCase();
+            return nome.includes(buscaLower) || email.includes(buscaLower);
+          });
+        }
+        
         setUsuarios(usuariosData.map(u => ({
           id: u.id,
           nome: `${u.first_name || ''} ${u.last_name || ''}`.trim() || u.email,
@@ -46,7 +89,7 @@ const UsuariosListPage = () => {
     };
 
     fetchUsuarios();
-  }, [filtros.status]);
+  }, [filtros.status, filtros.setor, filtros.permissao, filtros.busca]);
 
   const handleFiltroChange = (name, value) => {
     setFiltros(prev => ({
@@ -68,7 +111,7 @@ const UsuariosListPage = () => {
   };
 
   return (
-    <div className="usuarios-list-page">
+    <div className="usuarios-list-page page-base">
       <div className="page-header">
         <div>
           <h1 className="page-title">Usuários</h1>

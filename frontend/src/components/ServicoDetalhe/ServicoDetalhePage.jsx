@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useServico } from '../../hooks/useServico';
-import '../../pages/Public/ServicoDetalhePage.css';
+import './ServicoDetalhePage.css';
 
 const ServicoDetalhePage = ({ url }) => {
   const { servico, whatsapp, loading, getWhatsAppUrl } = useServico(url);

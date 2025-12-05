@@ -1,0 +1,58 @@
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg-canvas);
+}
+
+.app-content {
+  display: flex;
+  flex: 1;
+  margin-top: 64px; /* Altura do header */
+}
+
+.app-main {
+  flex: 1;
+  background: var(--bg-canvas);
+  min-height: calc(100vh - 64px);
+  transition: margin-left var(--transition-slow) cubic-bezier(0.4, 0, 0.2, 1);
+  margin-left: 260px; /* Largura da sidebar quando aberta */
+}
+
+.app-main.sidebar-collapsed {
+  margin-left: 0;
+}
+
+@media (max-width: 768px) {
+  .app-main {
+    margin-left: 0;
+  }
+}
+
+/* Animações */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Classe base para páginas */
+.page-base {
+  animation: fade-in 0.4s ease-out;
+}

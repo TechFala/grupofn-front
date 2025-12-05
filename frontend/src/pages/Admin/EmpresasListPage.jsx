@@ -20,9 +20,52 @@ const EmpresasListPage = () => {
     const fetchEmpresas = async () => {
       setLoading(true);
       try {
-        const response = await empresasService.listar({
+        // Adm-13: Filtrar por CNAE, UF, Regime Tributário e Exceção
+        const filterConditions = [];
+        
+        if (filtros.busca) {
+          filterConditions.push({
+            _or: [
+              { razao_social: { _icontains: filtros.busca } },
+              { cnpj: { _icontains: filtros.busca } }
+            ]
+          });
+        }
+        
+        if (filtros.cnae) {
+          filterConditions.push({ cnae: { _eq: filtros.cnae } });
+        }
+        
+        if (filtros.uf) {
+          filterConditions.push({ uf: { _eq: filtros.uf } });
+        }
+        
+        if (filtros.regimeTributario) {
+          filterConditions.push({ regime_tributario: { _eq: filtros.regimeTributario } });
+        }
+        
+        if (filtros.excecao === 'sim') {
+          filterConditions.push({ excecao_simulacao: { _eq: true } });
+        } else if (filtros.excecao === 'nao') {
+          filterConditions.push({ 
+            _or: [
+              { excecao_simulacao: { _eq: false } },
+              { excecao_simulacao: { _null: true } }
+            ]
+          });
+        }
+        
+        const query = {
           fields: ['id', 'razao_social', 'cnpj', 'cnae', 'uf', 'regime_tributario', 'excecao_simulacao']
-        });
+        };
+        
+        if (filterConditions.length > 0) {
+          query.filter = filterConditions.length === 1 
+            ? filterConditions[0] 
+            : { _and: filterConditions };
+        }
+        
+        const response = await empresasService.listar(query);
         setEmpresas(response.data.data || []);
       } catch (error) {
         console.error('Erro ao carregar empresas:', error);
@@ -33,7 +76,7 @@ const EmpresasListPage = () => {
     };
 
     fetchEmpresas();
-  }, []);
+  }, [filtros]);
 
   const handleFiltroChange = (name, value) => {
     setFiltros(prev => ({

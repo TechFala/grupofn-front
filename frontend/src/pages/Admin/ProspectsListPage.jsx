@@ -18,22 +18,64 @@ const ProspectsListPage = () => {
     const fetchProspects = async () => {
       setLoading(true);
       try {
-        const response = await prospectsService.listar({
+        // Adm-16: Filtrar por resultado de simulação, status de simulação e UF
+        const filterConditions = [];
+        
+        if (filtros.busca) {
+          filterConditions.push({
+            _or: [
+              { nome: { _icontains: filtros.busca } },
+              { email: { _icontains: filtros.busca } },
+              { telefone: { _icontains: filtros.busca } }
+            ]
+          });
+        }
+        
+        if (filtros.uf) {
+          filterConditions.push({ uf: { _eq: filtros.uf } });
+        }
+        
+        const query = {
           fields: ['id', 'nome', 'email', 'telefone', 'logradouro', 'uf', 'status']
-        });
+        };
+        
+        if (filterConditions.length > 0) {
+          query.filter = filterConditions.length === 1 
+            ? filterConditions[0] 
+            : { _and: filterConditions };
+        }
+        
+        const response = await prospectsService.listar(query);
         const prospectsData = response.data.data || [];
         
         // Buscar simulações para cada prospect
         const prospectsComSimulacoes = await Promise.all(
           prospectsData.map(async (prospect) => {
             try {
+              const simFilter = { prospect_id: { _eq: prospect.id } };
+              
+              // Aplicar filtros de simulação
+              if (filtros.resultadoSimulacao) {
+                simFilter.plano_sugerido_id = { _eq: filtros.resultadoSimulacao };
+              }
+              
+              if (filtros.statusSimulacao) {
+                simFilter.status = { _eq: filtros.statusSimulacao };
+              }
+              
               const simResponse = await simulacoesService.listar({
-                filter: { prospect_id: { _eq: prospect.id } },
+                filter: simFilter,
                 fields: ['id', 'plano_sugerido_id', 'status', 'pontuacao_total'],
                 sort: ['-data_criacao'],
                 limit: 1
               });
               const simulacao = simResponse.data.data?.[0];
+              
+              // Se há filtros de simulação e não encontrou, não incluir o prospect
+              if ((filtros.resultadoSimulacao || filtros.statusSimulacao) && !simulacao) {
+                return null;
+              }
+              
               return {
                 ...prospect,
                 simulacao: simulacao ? {
@@ -47,7 +89,8 @@ const ProspectsListPage = () => {
           })
         );
         
-        setProspects(prospectsComSimulacoes);
+        // Remover nulls (prospects que não passaram nos filtros de simulação)
+        setProspects(prospectsComSimulacoes.filter(p => p !== null));
       } catch (error) {
         console.error('Erro ao carregar prospects:', error);
         setProspects([]);
@@ -57,7 +100,7 @@ const ProspectsListPage = () => {
     };
 
     fetchProspects();
-  }, []);
+  }, [filtros]);
 
   const handleFiltroChange = (name, value) => {
     setFiltros(prev => ({

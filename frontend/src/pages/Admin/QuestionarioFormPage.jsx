@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { questionariosService, perguntasService } from '../../services/api';
+import '../../styles/form-pages.css';
 import './QuestionarioFormPage.css';
 
 const QuestionarioFormPage = () => {
@@ -165,7 +166,7 @@ const QuestionarioFormPage = () => {
 
   if (loading) {
     return (
-      <div className="questionario-form-page">
+      <div className="form-page-base">
         <div className="loading-container">
           <div className="loading"></div>
           <p>Carregando questionário...</p>
@@ -175,8 +176,8 @@ const QuestionarioFormPage = () => {
   }
 
   return (
-    <div className="questionario-form-page">
-      <div className="page-header">
+    <div className="form-page-base">
+      <div className="form-page-header">
         <div>
           <div className="header-breadcrumb">
             <button
@@ -191,9 +192,15 @@ const QuestionarioFormPage = () => {
               {isEdit ? 'Editar Questionário' : 'Novo Questionário'}
             </span>
           </div>
-          <h1 className="page-title">
+          <h1 className="form-page-title">
             {isEdit ? 'Editar Questionário' : 'Novo Questionário'}
           </h1>
+          <p className="form-page-subtitle">
+            {isEdit 
+              ? 'Edite as informações do questionário e gerencie suas perguntas'
+              : 'Crie um novo questionário para simulações ou pesquisas de satisfação'
+            }
+          </p>
         </div>
       </div>
 

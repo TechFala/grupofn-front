@@ -22,42 +22,97 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const hasCheckedAuth = useRef(false);
 
+  // Verificar autenticação ao montar e sempre que necessário
   useEffect(() => {
-    // Verificar autenticação apenas uma vez na montagem do componente
-    // Usar ref para evitar múltiplas execuções mesmo se o componente for remontado
-    if (hasCheckedAuth.current) {
-      return;
-    }
-
     const checkAuth = async () => {
-      hasCheckedAuth.current = true;
-      const token = localStorage.getItem('directus_token');
-      
-      if (token && token.startsWith('mock-token-')) {
-        // MODO TEMPORÁRIO: Se for token mockado, restaurar usuário do localStorage
-        try {
-          const savedUser = localStorage.getItem('mock_user');
+      setLoading(true);
+      try {
+        const token = localStorage.getItem('directus_token');
+        const savedUser = localStorage.getItem('mock_user');
+        
+        console.log('🔍 Verificando autenticação...', { token: token ? 'existe' : 'não existe', savedUser: savedUser ? 'existe' : 'não existe' });
+        
+        if (token && token.startsWith('mock-token-')) {
+          // MODO TEMPORÁRIO: Se for token mockado, restaurar usuário do localStorage
           if (savedUser) {
-            const user = JSON.parse(savedUser);
-            setUser(user);
+            try {
+              const user = JSON.parse(savedUser);
+              setUser(user);
+              setIsAuthenticated(true);
+              console.log('✅ Usuário restaurado do localStorage:', user);
+            } catch (parseError) {
+              console.error('❌ Erro ao fazer parse do usuário salvo:', parseError);
+              // Limpar dados inválidos
+              localStorage.removeItem('directus_token');
+              localStorage.removeItem('mock_user');
+              setUser(null);
+              setIsAuthenticated(false);
+            }
+          } else {
+            console.warn('⚠️ Token mockado encontrado mas usuário não salvo');
+            // Tentar recriar usuário do token
+            const email = token.replace('mock-token-', '');
+            const emailToProfile = {
+              'admin@gruponf.com': { perfil: 'Admin', nome: 'Administrador' },
+              'gestao@gruponf.com': { perfil: 'Gestão', nome: 'Gestão' },
+              'comercial@gruponf.com': { perfil: 'Comercial', nome: 'Comercial' },
+              'supervisor@gruponf.com': { perfil: 'Supervisor', nome: 'Supervisor' },
+              'cs@gruponf.com': { perfil: 'CS', nome: 'Sucesso do Cliente' },
+              'cliente@gruponf.com': { perfil: 'Cliente', nome: 'Cliente' },
+            };
+            const userData = emailToProfile[email.toLowerCase()] || { perfil: 'Cliente', nome: 'Cliente' };
+            const mockUser = {
+              id: `user-${email.toLowerCase().replace('@', '-').replace(/\./g, '-')}`,
+              nome: userData.nome,
+              email: email,
+              perfil: userData.perfil
+            };
+            localStorage.setItem('mock_user', JSON.stringify(mockUser));
+            setUser(mockUser);
             setIsAuthenticated(true);
+            console.log('✅ Usuário recriado do token:', mockUser);
           }
-        } catch (error) {
-          console.error('Erro ao restaurar usuário mockado:', error);
-          localStorage.removeItem('directus_token');
-          localStorage.removeItem('mock_user');
-        } finally {
-          setLoading(false);
+        } else if (token) {
+          // Token real do Directus - tentar validar
+          try {
+            const response = await authService.me();
+            if (response?.data?.data) {
+              const userData = response.data.data;
+              const user = {
+                id: userData.id,
+                nome: `${userData.first_name || ''} ${userData.last_name || ''}`.trim() || userData.email,
+                email: userData.email,
+                perfil: userData.role?.name || 'Cliente'
+              };
+              setUser(user);
+              setIsAuthenticated(true);
+              console.log('✅ Usuário autenticado via Directus:', user);
+            }
+          } catch (error) {
+            console.error('❌ Erro ao validar token:', error);
+            // Token inválido - limpar
+            localStorage.removeItem('directus_token');
+            localStorage.removeItem('directus_refresh_token');
+            setUser(null);
+            setIsAuthenticated(false);
+          }
+        } else {
+          console.log('ℹ️ Nenhum token encontrado');
+          setUser(null);
+          setIsAuthenticated(false);
         }
-      } else {
+      } catch (error) {
+        console.error('❌ Erro ao verificar autenticação:', error);
+        setUser(null);
+        setIsAuthenticated(false);
+      } finally {
         setLoading(false);
       }
     };
 
     checkAuth();
-  }, []); // Executar apenas uma vez na montagem
+  }, []); // Executar ao montar o componente
 
   const login = async (email, password) => {
     // MODO TEMPORÁRIO: Login apenas com email (sem senha) para demonstração

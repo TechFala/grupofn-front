@@ -31,22 +31,67 @@ const DashboardPage = () => {
     const fetchData = async () => {
       setLoading(true);
       try {
-        // Calcular período
+        // Adm-4: Filtrar por tempo
         const hoje = new Date();
-        const inicioMes = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+        let dataInicio;
         
-        // Buscar simulações do mês
+        switch (filtros.periodo) {
+          case 'semana':
+            dataInicio = new Date(hoje);
+            dataInicio.setDate(hoje.getDate() - 7);
+            break;
+          case 'ano':
+            dataInicio = new Date(hoje.getFullYear(), 0, 1);
+            break;
+          case 'mes':
+          default:
+            dataInicio = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+            break;
+        }
+        
+        // Adm-3: Construir filtros para clientes (CNAE, Segmentação, Honorário, Regime Tributário)
+        const clientesFilter = {};
+        
+        if (filtros.cnae) {
+          clientesFilter.empresas = {
+            _some: {
+              cnae: { _eq: filtros.cnae }
+            }
+          };
+        }
+        
+        if (filtros.regimeTributario) {
+          if (clientesFilter.empresas) {
+            clientesFilter.empresas._some.regime_tributario = { _eq: filtros.regimeTributario };
+          } else {
+            clientesFilter.empresas = {
+              _some: {
+                regime_tributario: { _eq: filtros.regimeTributario }
+              }
+            };
+          }
+        }
+        
+        // Buscar simulações do período
+        const simulacoesFilter = {
+          data_criacao: { _gte: dataInicio.toISOString() }
+        };
+        
         const simulacoesResponse = await simulacoesService.listar({
-          filter: {
-            data_criacao: { _gte: inicioMes.toISOString() }
-          },
+          filter: simulacoesFilter,
           fields: ['id', 'prospect_id', 'cliente_id', 'data_criacao']
         });
         
-        // Buscar clientes
-        const clientesResponse = await clientesService.listar({
-          fields: ['id', 'tipo_contrato', 'status']
-        });
+        // Buscar clientes com filtros
+        const clientesQuery = {
+          fields: ['id', 'tipo_contrato', 'status', 'empresas.cnae', 'empresas.regime_tributario', 'segmentacao', 'honorario']
+        };
+        
+        if (Object.keys(clientesFilter).length > 0) {
+          clientesQuery.filter = clientesFilter;
+        }
+        
+        const clientesResponse = await clientesService.listar(clientesQuery);
         
         const simulacoes = simulacoesResponse.data.data || [];
         const clientes = clientesResponse.data.data || [];
@@ -95,7 +140,7 @@ const DashboardPage = () => {
     };
     
     fetchData();
-  }, [filtros.periodo]);
+  }, [filtros]);
 
   const handleFiltroChange = (name, value) => {
     setFiltros(prev => ({
@@ -120,7 +165,7 @@ const DashboardPage = () => {
   }
 
   return (
-    <div className="dashboard-page">
+    <div className="dashboard-page page-base">
       <div className="dashboard-header">
         <div>
           <h1 className="dashboard-title">Dashboard Administrador</h1>
@@ -129,6 +174,7 @@ const DashboardPage = () => {
           </p>
         </div>
         <div className="dashboard-filtros">
+          {/* Adm-4: Filtro por tempo */}
           <select
             className="input"
             value={filtros.periodo}
@@ -139,6 +185,39 @@ const DashboardPage = () => {
             <option value="semana">Semana Atual</option>
             <option value="ano">Ano Atual</option>
             <option value="custom">Personalizado</option>
+          </select>
+          
+          {/* Adm-3: Filtros de clientes */}
+          <select
+            className="input"
+            value={filtros.cnae}
+            onChange={(e) => handleFiltroChange('cnae', e.target.value)}
+            style={{ width: '200px' }}
+          >
+            <option value="">Todos os CNAEs</option>
+            {/* CNAEs serão carregados dinamicamente */}
+          </select>
+          
+          <select
+            className="input"
+            value={filtros.regimeTributario}
+            onChange={(e) => handleFiltroChange('regimeTributario', e.target.value)}
+            style={{ width: '200px' }}
+          >
+            <option value="">Todos os regimes</option>
+            <option value="Simples Nacional">Simples Nacional</option>
+            <option value="Lucro Presumido">Lucro Presumido</option>
+            <option value="Lucro Real">Lucro Real</option>
+          </select>
+          
+          <select
+            className="input"
+            value={filtros.segmentacao}
+            onChange={(e) => handleFiltroChange('segmentacao', e.target.value)}
+            style={{ width: '200px' }}
+          >
+            <option value="">Todas as segmentações</option>
+            {/* Segmentações serão carregadas dinamicamente */}
           </select>
         </div>
       </div>

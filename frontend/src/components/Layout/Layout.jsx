@@ -5,7 +5,7 @@ import Header from './Header';
 import Sidebar from './Sidebar';
 
 const Layout = ({ children, menuItems }) => {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true); // Inicia aberta
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -27,6 +27,8 @@ const Layout = ({ children, menuItems }) => {
         user={currentUser}
         onLogout={handleLogout}
         onProfileClick={handleProfileClick}
+        onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
+        sidebarOpen={sidebarOpen}
       />
       <div className="app-content">
         <Sidebar 
@@ -34,7 +36,7 @@ const Layout = ({ children, menuItems }) => {
           isOpen={sidebarOpen}
           onToggle={() => setSidebarOpen(!sidebarOpen)}
         />
-        <main className="app-main" style={{ marginLeft: '260px' }}>
+        <main className={`app-main ${!sidebarOpen ? 'sidebar-collapsed' : ''}`}>
           {children}
         </main>
       </div>

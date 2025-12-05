@@ -178,15 +178,17 @@ const LoginPage = () => {
               </div>
               
               <div className="login-options">
-                <label className="checkbox-label">
+                <label className="checkbox-label-custom">
                   <input
                     type="checkbox"
                     name="duasEtapas"
                     checked={formData.duasEtapas}
                     onChange={handleChange}
                     disabled={loading}
+                    className="checkbox-input"
                   />
-                  <span>Ativar verificação em duas etapas</span>
+                  <span className="checkbox-custom"></span>
+                  <span className="checkbox-text">Ativar verificação em duas etapas</span>
                 </label>
                 <Link to="/recuperar-senha" className="login-forgot">
                   Esqueci minha senha

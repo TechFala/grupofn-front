@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../contexts/AuthContext';
+import { authService } from '../../services/api';
 import './PerfilUsuarioPage.css';
 
 const PerfilUsuarioPage = () => {
@@ -16,32 +18,53 @@ const PerfilUsuarioPage = () => {
   const [errors, setErrors] = useState({});
   const [activeTab, setActiveTab] = useState('perfil');
 
+  const { user } = useAuth();
+
   useEffect(() => {
     const fetchUsuario = async () => {
       setLoading(true);
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      // GU-3, GU-5: Perfil do usuário
-      setUsuario({
-        id: 1,
-        nome: 'João Silva',
-        email: 'joao@example.com',
-        setor: 'Comercial',
-        perfil: 'Comercial',
-        duasEtapas: true,
-        dataCriacao: '2024-01-15'
-      });
-      
-      setFormData(prev => ({
-        ...prev,
-        duasEtapas: usuario?.duasEtapas || false
-      }));
-      
-      setLoading(false);
+      try {
+        // GU-3: Visualizar perfil do usuário
+        const response = await authService.me();
+        const userData = response.data.data;
+        
+        setUsuario({
+          id: userData.id,
+          nome: userData.first_name && userData.last_name 
+            ? `${userData.first_name} ${userData.last_name}`.trim()
+            : userData.email || 'Usuário',
+          email: userData.email,
+          setor: userData.role?.name || 'N/A',
+          perfil: userData.role?.name || 'Cliente',
+          duasEtapas: userData.tfa_secret ? true : false,
+          dataCriacao: userData.created_on || new Date().toISOString()
+        });
+        
+        setFormData(prev => ({
+          ...prev,
+          duasEtapas: userData.tfa_secret ? true : false
+        }));
+      } catch (error) {
+        console.error('Erro ao carregar perfil:', error);
+        // Usar dados do contexto como fallback
+        if (user) {
+          setUsuario({
+            id: user.id,
+            nome: user.nome,
+            email: user.email,
+            setor: user.perfil,
+            perfil: user.perfil,
+            duasEtapas: false,
+            dataCriacao: new Date().toISOString()
+          });
+        }
+      } finally {
+        setLoading(false);
+      }
     };
 
     fetchUsuario();
-  }, []);
+  }, [user]);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;

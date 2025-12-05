@@ -93,7 +93,7 @@ const ClientesListPage = () => {
   });
 
   return (
-    <div className="clientes-list-page">
+    <div className="clientes-list-page page-base">
       <div className="page-header">
         <div>
           <h1 className="page-title">Clientes</h1>

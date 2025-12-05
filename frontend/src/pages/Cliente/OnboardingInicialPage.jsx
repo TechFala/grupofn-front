@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../contexts/AuthContext';
+import { clientesService, onboardingService } from '../../services/api';
+import ProgressTimeline from '../../components/Onboarding/ProgressTimeline';
 import './OnboardingInicialPage.css';
 
 const OnboardingInicialPage = () => {
@@ -9,71 +12,113 @@ const OnboardingInicialPage = () => {
   const [onboarding, setOnboarding] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  const { user } = useAuth();
+
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      // CL-2, CL-3, CL-5: Tela inicial do onboarding
-      setCnpjs([
-        {
-          id: 1,
-          cnpj: '12.345.678/0001-90',
-          razaoSocial: 'Empresa Exemplo 1',
-          progresso: 45
-        },
-        {
-          id: 2,
-          cnpj: '98.765.432/0001-10',
-          razaoSocial: 'Empresa Exemplo 2',
-          progresso: 75
+      try {
+        // CL-5: Buscar empresas do cliente
+        if (user?.id) {
+          const clienteRes = await clientesService.obter(user.id);
+          const cliente = clienteRes.data.data;
+          
+          if (cliente?.empresas) {
+            const empresasData = cliente.empresas.map(emp => ({
+              id: emp.id,
+              cnpj: emp.cnpj,
+              razaoSocial: emp.razao_social,
+              progresso: 0 // Será calculado
+            }));
+            
+            setCnpjs(empresasData);
+            if (empresasData.length > 0) {
+              setCnpjSelecionado(empresasData[0].id.toString());
+            }
+          }
         }
-      ]);
-      
-      setCnpjSelecionado('1');
-      
-      setOnboarding({
-        progressoGeral: 45,
-        fechamentosFinalizados: [
-          {
-            id: 1,
-            nome: 'Primeiro Fechamento - Contábil',
-            tipo: 'Contábil',
-            progresso: 100,
-            dataFinalizacao: '2025-01-18'
+        
+        // CL-2, CL-3: Buscar dados do onboarding
+        if (cnpjSelecionado) {
+          const onboardingRes = await onboardingService.listar({
+            filter: {
+              empresa_id: { _eq: cnpjSelecionado },
+              cliente_id: { _eq: user?.id }
+            },
+            fields: ['*', 'etapas.*', 'etapas.documentos.*']
+          });
+          
+          const onboardingData = onboardingRes.data.data?.[0];
+          
+          if (onboardingData) {
+            // Calcular progresso geral
+            const etapas = onboardingData.etapas || [];
+            const etapasFinalizadas = etapas.filter(e => e.status === 'finalizado');
+            const progressoGeral = etapas.length > 0 
+              ? Math.round((etapasFinalizadas.length / etapas.length) * 100)
+              : 0;
+            
+            // Separar fechamentos finalizados e abertos
+            const fechamentosFinalizados = etapasFinalizadas.map(etapa => ({
+              id: etapa.id,
+              nome: etapa.nome || `Fechamento - ${etapa.tipo}`,
+              tipo: etapa.tipo,
+              progresso: 100,
+              dataFinalizacao: etapa.data_finalizacao,
+              status: 'finalizado',
+              ordem: etapa.ordem || 1
+            }));
+            
+            const fechamentosAbertos = etapas
+              .filter(e => e.status !== 'finalizado')
+              .map(etapa => {
+                const documentos = etapa.documentos || [];
+                const documentosPendentes = documentos.filter(d => d.status !== 'aprovado').length;
+                const prazo = new Date(etapa.prazo);
+                const hoje = new Date();
+                const diasRestantes = Math.ceil((prazo - hoje) / (1000 * 60 * 60 * 24));
+                const alertaPrazo = diasRestantes <= 7 && diasRestantes > 0;
+                
+                return {
+                  id: etapa.id,
+                  nome: etapa.nome || `Fechamento - ${etapa.tipo}`,
+                  tipo: etapa.tipo,
+                  progresso: etapa.progresso || 0,
+                  prazo: etapa.prazo,
+                  documentosPendentes,
+                  alertaPrazo,
+                  status: etapa.status || 'em_andamento',
+                  ordem: etapa.ordem || 1
+                };
+              });
+            
+            setOnboarding({
+              progressoGeral,
+              fechamentosFinalizados,
+              fechamentosAbertos
+            });
           }
-        ],
-        fechamentosAbertos: [
-          {
-            id: 2,
-            nome: 'Primeiro Fechamento - Fiscal',
-            tipo: 'Fiscal',
-            progresso: 45,
-            prazo: '2025-01-25',
-            documentosPendentes: 3,
-            alertaPrazo: true
-          },
-          {
-            id: 3,
-            nome: 'Primeiro Fechamento - Legalização',
-            tipo: 'Legalização',
-            progresso: 0,
-            prazo: '2025-02-01',
-            documentosPendentes: 5,
-            alertaPrazo: false
-          }
-        ]
-      });
-      
-      setLoading(false);
+        }
+      } catch (error) {
+        console.error('Erro ao carregar onboarding:', error);
+        // Manter dados vazios em caso de erro
+        setOnboarding({
+          progressoGeral: 0,
+          fechamentosFinalizados: [],
+          fechamentosAbertos: []
+        });
+      } finally {
+        setLoading(false);
+      }
     };
 
     fetchData();
-  }, []);
+  }, [user, cnpjSelecionado]);
 
   const handleCnpjChange = (cnpjId) => {
     setCnpjSelecionado(cnpjId);
     // Recarregar dados do onboarding para o CNPJ selecionado
+    // O useEffect vai detectar a mudança e recarregar
   };
 
   if (loading) {
@@ -116,19 +161,14 @@ const OnboardingInicialPage = () => {
         )}
       </div>
 
-      {/* Barra de Progresso Geral */}
-      <div className="progresso-geral-card">
-        <div className="progresso-header">
-          <h2 className="progresso-titulo">Progresso Geral</h2>
-          <span className="progresso-porcentagem">{onboarding?.progressoGeral}%</span>
-        </div>
-        <div className="progresso-bar-grande">
-          <div
-            className="progresso-fill"
-            style={{ width: `${onboarding?.progressoGeral || 0}%` }}
-          />
-        </div>
-      </div>
+      {/* Timeline de Progresso (CL-2) */}
+      <ProgressTimeline
+        progresso={onboarding?.progressoGeral || 0}
+        fechamentos={[
+          ...(onboarding?.fechamentosFinalizados || []),
+          ...(onboarding?.fechamentosAbertos || [])
+        ]}
+      />
 
       {/* Layout de Fechamentos */}
       <div className="fechamentos-layout">

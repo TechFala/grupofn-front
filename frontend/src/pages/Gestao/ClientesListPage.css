@@ -1,63 +1,93 @@
 .clientes-list-page {
   padding: var(--spacing-xl);
   min-height: calc(100vh - 64px);
+  background: var(--bg-canvas);
+  animation: fade-in 0.4s ease-out;
 }
 
-.filtros-card {
-  background-color: var(--bg-primary);
-  border-radius: var(--radius-lg);
-  padding: var(--spacing-lg);
-  box-shadow: var(--shadow-sm);
-  margin-top: var(--spacing-xl);
-}
-
-.filtros-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--spacing-md);
+/* Reutiliza estilos compartilhados */
+.clientes-list-page .page-header,
+.clientes-list-page .filtros-card,
+.clientes-list-page .table-card {
+  /* Estilos já aplicados via shared-pages.css */
 }
 
 .clientes-table-container {
-  background-color: var(--bg-primary);
-  border-radius: var(--radius-lg);
-  padding: var(--spacing-lg);
-  box-shadow: var(--shadow-sm);
+  background: var(--bg-surface);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-md);
   margin-top: var(--spacing-xl);
   overflow-x: auto;
+  border: 1px solid var(--border-light);
+  animation: slide-in 0.6s ease-out;
 }
 
 .clientes-table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
 }
 
 .clientes-table thead {
-  background-color: var(--bg-secondary);
+  background: linear-gradient(180deg, #F9FAFB 0%, #F3F4F6 100%);
+  border-bottom: 2px solid var(--border-medium);
 }
 
 .clientes-table th {
-  padding: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
   text-align: left;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  font-weight: 700;
   color: var(--text-primary);
-  border-bottom: 2px solid var(--bg-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  position: relative;
+}
+
+.clientes-table th:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 20%;
+  height: 60%;
+  width: 1px;
+  background: var(--border-light);
 }
 
 .clientes-table td {
-  padding: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
   font-size: 0.875rem;
   color: var(--text-secondary);
-  border-bottom: 1px solid var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-light);
+  transition: all var(--transition-fast);
+}
+
+.clientes-table tbody tr {
+  transition: all var(--transition-base);
 }
 
 .clientes-table tbody tr:hover {
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-surface-hover);
+  transform: scale(1.01);
+  box-shadow: inset 0 0 0 1px var(--brand-primary-glow);
 }
 
 .nome-cell {
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-primary);
+}
+
+.nome-cell a {
+  color: var(--brand-primary);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  font-weight: 600;
+}
+
+.nome-cell a:hover {
+  color: var(--brand-primary-light);
+  text-decoration: underline;
 }
 
 .cnpjs-list {
@@ -69,9 +99,18 @@
 .cnpj-badge {
   font-size: 0.75rem;
   padding: var(--spacing-xs) var(--spacing-sm);
-  background-color: var(--bg-tertiary);
-  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, rgba(0, 54, 199, 0.08) 0%, rgba(0, 64, 255, 0.05) 100%);
+  border-radius: var(--radius-md);
   color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.cnpj-badge:hover {
+  background: linear-gradient(135deg, rgba(0, 54, 199, 0.15) 0%, rgba(0, 64, 255, 0.1) 100%);
+  transform: translateX(2px);
+  border-color: var(--brand-primary-glow);
 }
 
 .simulacao-info {
@@ -82,21 +121,38 @@
 
 .actions-cell {
   display: flex;
-  gap: var(--spacing-xs);
+  gap: var(--spacing-sm);
+}
+
+.actions-cell .btn-ghost {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  transition: all var(--transition-base);
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.actions-cell .btn-ghost:hover {
+  background: var(--brand-primary);
+  color: var(--text-on-dark);
+  border-color: var(--brand-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-brand-sm);
 }
 
 @media (max-width: 768px) {
-  .filtros-grid {
-    grid-template-columns: 1fr;
+  .clientes-list-page {
+    padding: var(--spacing-md);
   }
   
   .clientes-table-container {
     overflow-x: scroll;
+    padding: var(--spacing-md);
   }
   
   .clientes-table {
     min-width: 1000px;
   }
 }
-
-

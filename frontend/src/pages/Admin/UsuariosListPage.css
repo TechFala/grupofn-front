@@ -1,19 +1,213 @@
 .usuarios-list-page {
   padding: var(--spacing-xl);
   min-height: calc(100vh - 64px);
+  background: var(--bg-canvas);
+  animation: fade-in 0.4s ease-out;
 }
 
-.permissoes-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-xs);
+/* ===== PAGE HEADER COM GLASSMORPHISM ===== */
+.usuarios-list-page .page-header {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  position: relative;
+  overflow: hidden;
+  animation: slide-in 0.4s ease-out;
 }
 
-/* Reutiliza estilos de ClientesListPage.css */
-.usuarios-list-page .page-header,
-.usuarios-list-page .filtros-card,
+.usuarios-list-page .page-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(0, 54, 199, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+.usuarios-list-page .page-header::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -5%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(0, 64, 255, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.usuarios-list-page .page-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-xs) 0;
+  position: relative;
+  z-index: 1;
+  letter-spacing: -0.02em;
+}
+
+.usuarios-list-page .page-subtitle {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== BOTÃO NOVO USUÁRIO ===== */
+.usuarios-list-page .page-header .btn-primary {
+  position: relative;
+  z-index: 1;
+  padding: var(--spacing-sm) var(--spacing-xl);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-brand-md);
+}
+
+/* ===== FILTROS CARD ===== */
+.usuarios-list-page .filtros-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+  animation: slide-in 0.5s ease-out;
+  transition: all var(--transition-base);
+}
+
+.usuarios-list-page .filtros-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.usuarios-list-page .filtros-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.usuarios-list-page .filtros-card .input {
+  transition: all var(--transition-base);
+}
+
+.usuarios-list-page .filtros-card .input:focus {
+  transform: translateY(-2px);
+}
+
+/* ===== TABLE CARD ===== */
 .usuarios-list-page .table-card {
-  /* Mesmos estilos */
+  background: var(--bg-surface);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+  animation: slide-in 0.6s ease-out;
+  overflow: hidden;
 }
 
+.usuarios-list-page .table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 2px solid var(--border-light);
+}
 
+.usuarios-list-page .table-count {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ===== BOTÕES DE AÇÃO ===== */
+.usuarios-list-page .table-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.usuarios-list-page .table-actions .btn-ghost {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  transition: all var(--transition-base);
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
+}
+
+.usuarios-list-page .table-actions .btn-ghost:hover {
+  background: var(--brand-primary);
+  color: var(--text-on-dark);
+  border-color: var(--brand-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-brand-sm);
+}
+
+/* ===== BADGES ===== */
+.usuarios-list-page .badge {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 0.75rem;
+  box-shadow: var(--shadow-xs);
+  transition: all var(--transition-fast);
+}
+
+.usuarios-list-page .badge:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===== LOADING E EMPTY STATES ===== */
+.usuarios-list-page .loading-container,
+.usuarios-list-page .empty-state {
+  padding: var(--spacing-2xl);
+  text-align: center;
+  color: var(--text-secondary);
+  animation: fade-in 0.4s ease-out;
+}
+
+.usuarios-list-page .loading {
+  border-color: rgba(0, 54, 199, 0.2);
+  border-top-color: var(--brand-primary);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .usuarios-list-page {
+    padding: var(--spacing-md);
+  }
+  
+  .usuarios-list-page .page-header {
+    padding: var(--spacing-lg);
+  }
+  
+  .usuarios-list-page .filtros-grid {
+    grid-template-columns: 1fr;
+  }
+}

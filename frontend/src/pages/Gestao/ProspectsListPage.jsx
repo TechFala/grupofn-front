@@ -83,7 +83,7 @@ const ProspectsListPage = () => {
   });
 
   return (
-    <div className="prospects-list-page">
+    <div className="prospects-list-page page-base">
       <div className="page-header">
         <div>
           <h1 className="page-title">Prospects</h1>

@@ -65,6 +65,48 @@ const ClientesListPage = () => {
           filterConditions.push({ tipo_contrato: { _eq: filtros.tipoContrato } });
         }
 
+        // Adm-10: Filtros de resultado de simulação, status de simulação e exceção
+        if (filtros.resultadoSimulacao) {
+          // Buscar clientes com simulações que resultaram no plano especificado
+          filterConditions.push({
+            simulacoes: {
+              _some: {
+                plano_sugerido_id: { _eq: filtros.resultadoSimulacao }
+              }
+            }
+          });
+        }
+
+        if (filtros.statusSimulacao) {
+          filterConditions.push({
+            simulacoes: {
+              _some: {
+                status: { _eq: filtros.statusSimulacao }
+              }
+            }
+          });
+        }
+
+        if (filtros.excecao === 'sim') {
+          // Clientes com empresas que têm exceção
+          filterConditions.push({
+            empresas: {
+              _some: {
+                excecao_simulacao: { _eq: true }
+              }
+            }
+          });
+        } else if (filtros.excecao === 'nao') {
+          // Clientes sem empresas com exceção
+          filterConditions.push({
+            empresas: {
+              _none: {
+                excecao_simulacao: { _eq: true }
+              }
+            }
+          });
+        }
+
         if (filterConditions.length > 0) {
           query.filter = filterConditions.length === 1 
             ? filterConditions[0] 
@@ -115,7 +157,7 @@ const ClientesListPage = () => {
   };
 
   return (
-    <div className="clientes-list-page">
+    <div className="clientes-list-page page-base">
       <div className="page-header">
         <div>
           <h1 className="page-title">Clientes</h1>

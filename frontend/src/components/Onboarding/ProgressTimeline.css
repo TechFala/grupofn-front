@@ -1,0 +1,14 @@
+/* Tailwind CSS apenas para este componente */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Animação específica para o ProgressTimeline */
+@keyframes slowPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
