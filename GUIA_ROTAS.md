@@ -332,3 +332,4 @@ http://localhost:3000/cliente/treinamentos/video/123
 **Dúvidas?** Consulte o código em `frontend/src/routes/` para ver todas as rotas definidas.
 
 
+

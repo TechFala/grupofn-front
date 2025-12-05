@@ -38,3 +38,4 @@ const Modal = ({ isOpen, onClose, title, children, size = 'medium', showCloseBut
 export default Modal;
 
 
+

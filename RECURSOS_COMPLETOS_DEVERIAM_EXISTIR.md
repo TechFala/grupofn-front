@@ -952,3 +952,4 @@
 **Este documento lista TODOS os recursos que deveriam existir baseado no Mapa de Requisitos v5.0!**
 
 
+

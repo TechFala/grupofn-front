@@ -446,7 +446,41 @@
 /* Trainings Section */
 .trainings-section {
   padding: var(--spacing-2xl) 0;
-  background-color: var(--bg-secondary);
+  background: linear-gradient(180deg, var(--bg-primary) 0%, rgba(0, 54, 199, 0.03) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.trainings-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--brand-primary) 20%, 
+    var(--brand-primary-light) 50%, 
+    var(--brand-primary) 80%, 
+    transparent 100%);
+  opacity: 0.3;
+}
+
+.trainings-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--brand-primary) 20%, 
+    var(--brand-primary-light) 50%, 
+    var(--brand-primary) 80%, 
+    transparent 100%);
+  opacity: 0.3;
 }
 
 .trainings-grid {
@@ -454,22 +488,45 @@
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: var(--spacing-xl);
   margin-bottom: var(--spacing-2xl);
+  position: relative;
+  z-index: 1;
 }
 
 .training-card {
-  background: var(--bg-surface);
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-radius: var(--radius-xl);
   overflow: hidden;
   box-shadow: var(--shadow-md);
-  border: 1px solid var(--border-light);
+  border: 2px solid rgba(255, 255, 255, 0.8);
   transition: all var(--transition-base);
   animation: fade-in 0.4s ease-out;
+  position: relative;
+}
+
+.training-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--brand-primary) 0%, var(--brand-primary-light) 100%);
+  transform: scaleX(0);
+  transition: transform var(--transition-base);
+  z-index: 1;
+}
+
+.training-card:hover::before {
+  transform: scaleX(1);
 }
 
 .training-card:hover {
-  transform: translateY(-8px);
+  transform: translateY(-8px) scale(1.02);
   box-shadow: var(--shadow-xl), var(--shadow-brand-md);
   border-color: var(--brand-primary);
+  background: var(--bg-glass-strong);
 }
 
 .training-thumbnail {
@@ -513,6 +570,89 @@
   margin-bottom: var(--spacing-md);
   color: var(--text-secondary);
   font-size: 0.875rem;
+}
+
+.training-placeholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-light) 100%);
+  color: var(--text-on-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  box-shadow: var(--shadow-brand-lg);
+  opacity: 0.9;
+  transition: all var(--transition-base);
+  z-index: 1;
+}
+
+.training-card:hover .training-placeholder {
+  transform: translate(-50%, -50%) scale(1.1);
+  opacity: 1;
+  box-shadow: var(--shadow-brand-glow);
+}
+
+.trainings-empty {
+  text-align: center;
+  padding: var(--spacing-2xl) 0;
+  position: relative;
+  z-index: 1;
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-radius: var(--radius-xl);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  margin: var(--spacing-xl) 0;
+  box-shadow: var(--shadow-lg);
+  transition: all var(--transition-base);
+  animation: fade-in 0.6s ease-out;
+}
+
+.trainings-empty:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl), var(--shadow-brand-sm);
+  border-color: var(--brand-primary);
+}
+
+.trainings-empty p {
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-lg);
+  font-size: 1.125rem;
+  position: relative;
+}
+
+.trainings-empty::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--brand-primary) 0%, var(--brand-primary-light) 100%);
+  border-radius: 0 0 var(--radius-full) var(--radius-full);
+}
+
+.trainings-cta {
+  text-align: center;
+  margin-top: var(--spacing-2xl);
+  position: relative;
+  z-index: 1;
+}
+
+.section-subtitle {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  position: relative;
+  z-index: 1;
 }
 
 /* Checklist Section */

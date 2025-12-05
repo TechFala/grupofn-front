@@ -39,6 +39,19 @@
   flex-shrink: 0;
 }
 
+.tendencia {
+  font-weight: 600;
+  margin-left: var(--spacing-xs);
+}
+
+.tendencia.positiva {
+  color: var(--color-success);
+}
+
+.tendencia.negativa {
+  color: var(--color-error);
+}
+
 .indicador-content {
   flex: 1;
 }
@@ -77,9 +90,20 @@
   align-items: center;
 }
 
-.churn-icon {
-  font-size: 3rem;
-  flex-shrink: 0;
+.powerbi-container {
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  border: 2px solid var(--bg-tertiary);
+  overflow: hidden;
+}
+
+.powerbi-embed {
+  width: 100%;
+  height: 600px;
+  border: none;
+  border-radius: var(--radius-md);
 }
 
 .churn-titulo {
@@ -130,9 +154,11 @@
   transform: translateY(-2px);
 }
 
-.acao-icon {
-  font-size: 3rem;
-  margin-bottom: var(--spacing-md);
+.acao-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
 }
 
 .acao-card h3 {
@@ -153,5 +179,6 @@
     grid-template-columns: 1fr;
   }
 }
+
 
 

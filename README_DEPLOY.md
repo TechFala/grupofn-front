@@ -10,10 +10,11 @@
 
 1. **Variáveis de Ambiente**
 
-Crie um arquivo `.env` na raiz do projeto:
+Crie um arquivo `.env` na raiz do projeto (ou copie o `.env.example`):
 
 ```env
-VITE_DIRECTUS_URL=http://seu-servidor-directus:8055
+VITE_DIRECTUS_URL=http://135.181.144.117:8055
+VITE_DIRECTUS_TOKEN=seu-token-aqui
 ```
 
 2. **Build e Execução**

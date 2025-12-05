@@ -88,3 +88,4 @@ Obrigado por questionar! Isso me ajudou a:
 4. Ser mais preciso nas próximas análises
 
 
+

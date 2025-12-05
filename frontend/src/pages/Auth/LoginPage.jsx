@@ -1,7 +1,17 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import './LoginPage.css';
+
+// Emails disponíveis para teste
+const emailsDisponiveis = [
+  { value: 'admin@grupofn.com', label: 'Admin - Administrador' },
+  { value: 'gestao@grupofn.com', label: 'Gestão' },
+  { value: 'comercial@grupofn.com', label: 'Comercial' },
+  { value: 'supervisor@grupofn.com', label: 'Supervisor' },
+  { value: 'cs@grupofn.com', label: 'CS - Sucesso do Cliente' },
+  { value: 'cliente@grupofn.com', label: 'Cliente' }
+];
 
 const LoginPage = () => {
   const [formData, setFormData] = useState({
@@ -11,8 +21,22 @@ const LoginPage = () => {
   });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
+  const [showEmailSelector, setShowEmailSelector] = useState(false);
   const navigate = useNavigate();
   const { login } = useAuth();
+
+  useEffect(() => {
+    // Fechar dropdown ao clicar fora
+    const handleClickOutside = (e) => {
+      if (showEmailSelector && !e.target.closest('.email-input-wrapper')) {
+        setShowEmailSelector(false);
+      }
+    };
+    if (showEmailSelector) {
+      window.addEventListener('click', handleClickOutside);
+    }
+    return () => window.removeEventListener('click', handleClickOutside);
+  }, [showEmailSelector]);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -132,6 +156,14 @@ const LoginPage = () => {
         </div>
         
         <div className="login-right">
+          {/* Botão sutil para voltar ao site */}
+          <Link to="/" className="login-back-home">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </Link>
+
           <div className="login-form-container">
             <h2 className="login-title">Bem-vindo de volta</h2>
             <p className="login-subtitle">
@@ -143,16 +175,46 @@ const LoginPage = () => {
                 <label htmlFor="email" className="label">
                   E-mail
                 </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  className={`input ${errors.email ? 'input-error' : ''}`}
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="seu@email.com"
-                  disabled={loading}
-                />
+                <div className="email-input-wrapper">
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    className={`input ${errors.email ? 'input-error' : ''}`}
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="seu@email.com"
+                    disabled={loading}
+                  />
+                  <button
+                    type="button"
+                    className="email-selector-btn"
+                    onClick={() => setShowEmailSelector(!showEmailSelector)}
+                    disabled={loading}
+                    title="Selecionar email de teste"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                    </svg>
+                  </button>
+                  {showEmailSelector && (
+                    <div className="email-selector-dropdown">
+                      {emailsDisponiveis.map((email, index) => (
+                        <button
+                          key={index}
+                          type="button"
+                          className="email-option"
+                          onClick={() => {
+                            setFormData(prev => ({ ...prev, email: email.value }));
+                            setShowEmailSelector(false);
+                          }}
+                        >
+                          {email.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
                 {errors.email && (
                   <span className="error-message">{errors.email}</span>
                 )}

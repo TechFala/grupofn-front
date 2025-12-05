@@ -42,3 +42,4 @@ Get-ChildItem src\routes\*.js | Rename-Item -NewName { $_.Name -replace '\.js$',
 Mas a solução atual (configurar o Vite) deve funcionar.
 
 
+

@@ -63,7 +63,7 @@ if ($createdRoles.ContainsKey("Admin")) {
     $adminRoleId = $createdRoles["Admin"]
     
     $adminUser = @{
-        email = "admin@gruponf.com"
+        email = "admin@grupofn.com"
         password = "Admin@123"
         first_name = "Administrador"
         last_name = "Sistema"
@@ -76,13 +76,13 @@ if ($createdRoles.ContainsKey("Admin")) {
         $response = Invoke-RestMethod -Uri "$DIRECTUS_URL/users" -Method POST -Headers $headers -Body $body
         
         Write-Host "  [OK] Usuario Admin criado com sucesso!" -ForegroundColor Green
-        Write-Host "     Email: admin@gruponf.com" -ForegroundColor Cyan
+        Write-Host "     Email: admin@grupofn.com" -ForegroundColor Cyan
         Write-Host "     Senha: Admin@123" -ForegroundColor Cyan
         Write-Host "     [AVISO] ALTERE A SENHA APOS O PRIMEIRO LOGIN!" -ForegroundColor Yellow
     }
     catch {
         if ($_.Exception.Response.StatusCode -eq 400) {
-            Write-Host "  [AVISO] Usuario admin@gruponf.com ja existe" -ForegroundColor Yellow
+            Write-Host "  [AVISO] Usuario admin@grupofn.com ja existe" -ForegroundColor Yellow
         }
         else {
             Write-Host "  [ERRO] Erro ao criar usuario Admin: $($_.Exception.Message)" -ForegroundColor Red
@@ -105,5 +105,5 @@ Write-Host "`nPróximos passos:" -ForegroundColor Cyan
 Write-Host "  1. Acesse o Directus: $DIRECTUS_URL/admin" -ForegroundColor White
 Write-Host "  2. Faça login com as credenciais de admin do Directus" -ForegroundColor White
 Write-Host "  3. Crie mais usuários em: User Directory > Users" -ForegroundColor White
-Write-Host "  4. Ou use o usuário criado: admin@gruponf.com / Admin@123" -ForegroundColor White
+Write-Host "  4. Ou use o usuário criado: admin@grupofn.com / Admin@123" -ForegroundColor White
 

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { questionariosService, planosService, simulacoesService, empresasService, configuracoesService } from '../../services/api';
+import SimulacaoPageEnhanced from './SimulacaoPageEnhanced';
 import './SimulacaoPage.css';
 
 const SimulacaoPage = () => {
@@ -457,6 +458,9 @@ const SimulacaoPage = () => {
         const perguntasStep1 = perguntas.length > 0 ? perguntas.slice(0, 3) : [];
         return (
           <div className="simulacao-step">
+            <p className="editavel-disclaimer">
+              <em>📝 Este formulário é facilmente editável através do sistema de gestão, permitindo alterar perguntas, opções e fluxo sem necessidade de programadores.</em>
+            </p>
             <h2 className="simulacao-step-title">Perguntas Iniciais</h2>
             <div className="simulacao-questions">
               {perguntasStep1.length > 0 ? (
@@ -658,6 +662,11 @@ const SimulacaoPage = () => {
     }
   };
 
+  // Usar o novo componente melhorado
+  return <SimulacaoPageEnhanced />;
+  
+  // Código antigo mantido para referência
+  /*
   return (
     <div className="simulacao-page">
       <div className="container">
@@ -695,6 +704,7 @@ const SimulacaoPage = () => {
       </div>
     </div>
   );
+  */
 };
 
 export default SimulacaoPage;

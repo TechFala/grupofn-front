@@ -140,3 +140,4 @@ const HistoricoOnboardingPage = () => {
 export default HistoricoOnboardingPage;
 
 
+

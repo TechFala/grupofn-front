@@ -98,6 +98,17 @@
   animation: pulse 4s ease-in-out infinite;
 }
 
+.editavel-disclaimer {
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background-color: var(--bg-secondary);
+  border-left: 3px solid var(--brand-primary);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
 .simulacao-step-title {
   font-size: 1.75rem;
   color: var(--color-primary);

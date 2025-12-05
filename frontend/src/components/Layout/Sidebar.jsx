@@ -10,7 +10,6 @@ const Sidebar = ({ menuItems, isOpen, onToggle }) => {
       <div className={`sidebar-overlay ${isOpen ? 'active' : ''}`} onClick={onToggle}></div>
       <aside className={`sidebar ${isOpen ? 'open' : 'collapsed'}`}>
         <div className="sidebar-header">
-          {isOpen && <h2 className="sidebar-title">Menu</h2>}
           <button 
             className="sidebar-close" 
             onClick={onToggle}

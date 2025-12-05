@@ -5,7 +5,7 @@
 Crie um arquivo `.env.production` na pasta `frontend/`:
 
 ```env
-VITE_DIRECTUS_URL=http://seu-servidor-directus:8055
+VITE_DIRECTUS_URL=http://135.181.144.117:8055
 VITE_DIRECTUS_TOKEN=seu-token-aqui
 ```
 

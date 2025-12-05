@@ -38,8 +38,8 @@ const AtribuirCSPage = () => {
       ]);
       
       setCsDisponiveis([
-        { id: 1, nome: 'João Silva', email: 'joao@gruponf.com' },
-        { id: 2, nome: 'Maria Santos', email: 'maria@gruponf.com' }
+        { id: 1, nome: 'João Silva', email: 'joao@grupofn.com' },
+        { id: 2, nome: 'Maria Santos', email: 'maria@grupofn.com' }
       ]);
       
       setLoading(false);

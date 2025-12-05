@@ -212,3 +212,4 @@ const formatarTempo = (segundos) => {
 export default TreinamentosClientePage;
 
 
+

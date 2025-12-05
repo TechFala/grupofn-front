@@ -1,6 +1,7 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useMemo } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { useServico } from '../../hooks/useServico';
+import { ChevronLeft, ChevronRight, Home } from 'lucide-react';
 import './ServicoDetalhePage.css';
 
 // Dados mockados específicos para cada serviço
@@ -151,8 +152,33 @@ const mockData = {
   }
 };
 
+// Lista de todas as soluções disponíveis
+const todasSolucoes = [
+  { path: '/servicos/consultoria', nome: 'Consultoria Contábil Estratégica' },
+  { path: '/servicos/bpo-estrategico', nome: 'BPO Estratégico' },
+  { path: '/servicos/bpo-financeiro', nome: 'BPO Financeiro' },
+  { path: '/servicos/rh', nome: 'BPO RH' },
+  { path: '/servicos/bpos', nome: 'Soluções BPO' },
+  { path: '/servicos/clickon', nome: 'ClickOn' },
+  { path: '/servicos/contabilidade', nome: 'Contabilidade Completa' },
+  { path: '/servicos/comunidade-fn', nome: 'Comunidade FN' }
+];
+
 const ServicoDetalhePage = ({ url }) => {
   const { servico, whatsapp, loading, getWhatsAppUrl } = useServico(url);
+  const location = useLocation();
+
+  // Encontrar a solução atual e navegação
+  const navegacao = useMemo(() => {
+    const indexAtual = todasSolucoes.findIndex(s => s.path === url);
+    if (indexAtual === -1) return { anterior: null, proxima: null, atual: null };
+    
+    return {
+      anterior: indexAtual > 0 ? todasSolucoes[indexAtual - 1] : null,
+      proxima: indexAtual < todasSolucoes.length - 1 ? todasSolucoes[indexAtual + 1] : null,
+      atual: todasSolucoes[indexAtual]
+    };
+  }, [url]);
 
   if (loading) {
     return (
@@ -189,6 +215,57 @@ const ServicoDetalhePage = ({ url }) => {
   return (
     <div className="servico-detalhe-page">
       <div className="container">
+        {/* Breadcrumbs */}
+        <nav className="servico-breadcrumbs">
+          <Link to="/" className="breadcrumb-link">
+            <Home size={16} />
+            <span>Home</span>
+          </Link>
+          <span className="breadcrumb-separator">/</span>
+          <Link to="/servicos" className="breadcrumb-link">
+            Soluções
+          </Link>
+          <span className="breadcrumb-separator">/</span>
+          <span className="breadcrumb-current">{nome}</span>
+        </nav>
+
+        {/* Navegação entre soluções */}
+        <div className="servico-navigation">
+          {navegacao.anterior && (
+            <Link to={navegacao.anterior.path} className="nav-solucao nav-anterior">
+              <ChevronLeft size={20} />
+              <div className="nav-solucao-content">
+                <span className="nav-solucao-label">Anterior</span>
+                <span className="nav-solucao-nome">{navegacao.anterior.nome}</span>
+              </div>
+            </Link>
+          )}
+          
+          <div className="nav-solucao-selector">
+            <select 
+              className="solucao-select"
+              value={url}
+              onChange={(e) => window.location.href = e.target.value}
+            >
+              {todasSolucoes.map((solucao) => (
+                <option key={solucao.path} value={solucao.path}>
+                  {solucao.nome}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {navegacao.proxima && (
+            <Link to={navegacao.proxima.path} className="nav-solucao nav-proxima">
+              <div className="nav-solucao-content">
+                <span className="nav-solucao-label">Próxima</span>
+                <span className="nav-solucao-nome">{navegacao.proxima.nome}</span>
+              </div>
+              <ChevronRight size={20} />
+            </Link>
+          )}
+        </div>
+
         <div className="servico-header">
           <div className="servico-image-large">
             <img 

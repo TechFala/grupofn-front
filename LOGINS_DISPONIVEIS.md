@@ -15,37 +15,37 @@ Atualmente, o sistema está configurado para **login apenas com email** (sem val
 ## 👥 PERFIS DISPONÍVEIS
 
 ### 1. **Administrador**
-- **Email:** `admin@gruponf.com`
+- **Email:** `admin@grupofn.com`
 - **Senha:** (opcional - deixar em branco)
 - **Perfil:** Admin
 - **Acesso:** Dashboard, Usuários, Clientes, Prospects, Empresas, Questionários, Planos, Auditoria, Status Customizados
 
 ### 2. **Gestão**
-- **Email:** `gestao@gruponf.com`
+- **Email:** `gestao@grupofn.com`
 - **Senha:** (opcional - deixar em branco)
 - **Perfil:** Gestão
 - **Acesso:** Dashboard, Prospects, Clientes, Empresas, Planos (edição), Treinamentos, Notificações, Sobre Nós, Configuração de Simulação
 
 ### 3. **Comercial**
-- **Email:** `comercial@gruponf.com`
+- **Email:** `comercial@grupofn.com`
 - **Senha:** (opcional - deixar em branco)
 - **Perfil:** Comercial
 - **Acesso:** Dashboard, Prospects, Clientes, Empresas, Simulações, Atribuição de Leads
 
 ### 4. **Supervisor de Departamento**
-- **Email:** `supervisor@gruponf.com`
+- **Email:** `supervisor@grupofn.com`
 - **Senha:** (opcional - deixar em branco)
 - **Perfil:** Supervisor
 - **Acesso:** Dashboard, Onboarding, Links de Upload, Aprovação de Documentos, Atribuição de CS, Marcos de Entrega, Depoimentos, Serviços em Destaque
 
 ### 5. **Sucesso do Cliente (CS)**
-- **Email:** `cs@gruponf.com`
+- **Email:** `cs@grupofn.com`
 - **Senha:** (opcional - deixar em branco)
 - **Perfil:** CS
 - **Acesso:** Dashboard, Clientes, Empresas, Pesquisas de Satisfação, Relacionamento
 
 ### 6. **Cliente**
-- **Email:** `cliente@gruponf.com`
+- **Email:** `cliente@grupofn.com`
 - **Senha:** (opcional - deixar em branco)
 - **Perfil:** Cliente
 - **Acesso:** Dashboard, Onboarding, Upload de Documentos, Treinamentos, Serviços, Notificações, Simulação, Histórico
@@ -54,8 +54,8 @@ Atualmente, o sistema está configurado para **login apenas com email** (sem val
 
 ## 🔄 OUTROS EMAILS
 
-### Emails com domínio `@gruponf.com`
-- Qualquer email com domínio `@gruponf.com` será mapeado para o perfil **Admin** por padrão
+### Emails com domínio `@grupofn.com`
+- Qualquer email com domínio `@grupofn.com` será mapeado para o perfil **Admin** por padrão
 
 ### Emails de outros domínios
 - Qualquer email de outro domínio será mapeado para o perfil **Cliente** por padrão

@@ -30,7 +30,7 @@ Como o token não tem permissão para criar roles, você precisa criar manualmen
 1. No Directus, vá em **User Directory** → **Users**
 2. Clique em **Create Item**
 3. Preencha:
-   - **Email**: `admin@gruponf.com`
+   - **Email**: `admin@grupofn.com`
    - **Password**: `Admin@123` (altere após primeiro login!)
    - **First Name**: `Administrador`
    - **Last Name**: `Sistema`
@@ -42,7 +42,7 @@ Como o token não tem permissão para criar roles, você precisa criar manualmen
 
 1. Acesse a aplicação: `http://localhost:3000/login` (ou a URL do seu frontend)
 2. Use as credenciais:
-   - **Email**: `admin@gruponf.com`
+   - **Email**: `admin@grupofn.com`
    - **Senha**: `Admin@123`
 
 ## 🔧 Alternativa: Verificar Token

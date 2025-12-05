@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { videosService, faqsService } from '../../services/api';
 import './VideoPublicPage.css';
 
 const VideoPublicPage = () => {
@@ -108,10 +109,23 @@ const VideoPublicPage = () => {
             <div className="video-player-container">
               <iframe
                 className="video-player"
-                src={video.url}
+                src={(() => {
+                  if (!video.url) return '';
+                  // Se já é embed, adicionar parâmetros
+                  if (video.url.includes('youtube.com/embed/')) {
+                    const videoId = video.url.split('/embed/')[1].split('?')[0];
+                    return `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&showinfo=0&controls=1&playsinline=1`;
+                  }
+                  // Se é watch, converter para embed
+                  if (video.url.includes('youtube.com/watch?v=')) {
+                    const videoId = video.url.split('v=')[1].split('&')[0];
+                    return `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&showinfo=0&controls=1&playsinline=1`;
+                  }
+                  return video.url;
+                })()}
                 title={video.titulo}
                 frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
               ></iframe>
             </div>
@@ -119,6 +133,9 @@ const VideoPublicPage = () => {
             <div className="video-info">
               <h1 className="video-titulo">{video.titulo}</h1>
               <p className="video-descricao">{video.descricao}</p>
+              <p className="editavel-disclaimer">
+                <em>📝 Este conteúdo é facilmente editável através do sistema de gestão, permitindo alterar textos, vídeos e informações sem necessidade de programadores.</em>
+              </p>
             </div>
 
             <div className="video-comentarios">

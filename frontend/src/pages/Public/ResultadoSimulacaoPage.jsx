@@ -213,3 +213,4 @@ const ResultadoSimulacaoPage = () => {
 export default ResultadoSimulacaoPage;
 
 
+

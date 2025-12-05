@@ -142,15 +142,25 @@ const QuestionarioFormPage = () => {
 
       console.log('Salvando questionário:', questionarioData);
 
+      let questionarioId = id;
+      
       if (isEdit) {
         await questionariosService.atualizar(id, questionarioData);
       } else {
         const novoQuestionario = await questionariosService.criar(questionarioData);
-        const novoId = novoQuestionario.data?.data?.id || novoQuestionario.data?.id;
-        if (novoId) {
-          navigate(`/admin/questionarios/${novoId}/editar`);
+        questionarioId = novoQuestionario.data?.data?.id || novoQuestionario.data?.id;
+        if (questionarioId) {
+          // Redirecionar para a página de edição onde pode adicionar perguntas
+          navigate(`/admin/questionarios/${questionarioId}/editar`);
           return;
         }
+      }
+
+      // Se já tinha ID e salvou, permanecer na página de edição
+      if (questionarioId) {
+        // Não navegar, apenas mostrar mensagem de sucesso
+        setErrors({ success: 'Questionário salvo com sucesso! Agora você pode adicionar perguntas.' });
+        return;
       }
 
       navigate('/admin/questionarios');
@@ -413,7 +423,9 @@ const QuestionarioFormPage = () => {
           )}
 
           {errors.submit && (
-            <div className="error-message">{errors.submit}</div>
+            <div className={`${errors.success ? 'success-message' : 'error-message'}`}>
+              {errors.submit}
+            </div>
           )}
 
           <div className="form-actions">

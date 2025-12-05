@@ -232,8 +232,8 @@ const ContatoPage = () => {
                 </div>
                 <div>
                   <h3>E-mail</h3>
-                  <a href="mailto:contato@gruponf.com" className="info-link">
-                    contato@gruponf.com
+                  <a href="mailto:contato@grupofn.com" className="info-link">
+                    contato@grupofn.com
                   </a>
                 </div>
               </div>

@@ -44,21 +44,23 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: var(--brand-primary) !important;
+  border: 1px solid var(--brand-primary) !important;
   border-radius: var(--radius-md);
-  color: var(--text-on-dark);
+  color: var(--text-on-dark) !important;
   cursor: pointer;
   transition: all var(--transition-base);
   padding: 0;
   flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(11, 21, 169, 0.2);
 }
 
 .sidebar-toggle-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.25);
+  background: var(--brand-primary-hover) !important;
+  border-color: var(--brand-primary-hover) !important;
   transform: scale(1.05);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 40, 150, 0.3);
+  color: var(--text-on-dark) !important;
 }
 
 .sidebar-toggle-btn:active {
@@ -128,8 +130,8 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
-  background: none;
-  border: none;
+  background: rgba(0, 54, 199, 0.08);
+  border: 1px solid rgba(0, 54, 199, 0.15);
   padding: var(--spacing-xs) var(--spacing-sm);
   border-radius: var(--radius-md);
   cursor: pointer;
@@ -137,7 +139,8 @@
 }
 
 .header-user-btn:hover {
-  background-color: var(--bg-tertiary);
+  background: rgba(0, 54, 199, 0.12);
+  border-color: rgba(0, 54, 199, 0.25);
 }
 
 .header-user-avatar {

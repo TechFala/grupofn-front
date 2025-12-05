@@ -6,7 +6,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        - VITE_DIRECTUS_URL=${VITE_DIRECTUS_URL:-http://localhost:8055}
+        - VITE_DIRECTUS_URL=${VITE_DIRECTUS_URL:-http://135.181.144.117:8055}
         - VITE_DIRECTUS_TOKEN=${VITE_DIRECTUS_TOKEN:-}
     container_name: grupofn-frontend
     ports:

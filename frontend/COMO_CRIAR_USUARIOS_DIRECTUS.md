@@ -82,7 +82,7 @@ Execute o script PowerShell para criar todos os roles e um usuário Admin automa
 
 O script irá:
 1. ✅ Criar todos os roles necessários (Admin, Gestão, Comercial, etc.)
-2. ✅ Criar um usuário Admin de exemplo: `admin@gruponf.com` / `Admin@123`
+2. ✅ Criar um usuário Admin de exemplo: `admin@grupofn.com` / `Admin@123`
 3. ✅ Mostrar um resumo do que foi criado
 
 **⚠️ IMPORTANTE**: Altere a senha do usuário Admin após o primeiro login!

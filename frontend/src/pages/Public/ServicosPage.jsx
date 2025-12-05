@@ -207,7 +207,7 @@ const ServicosPage = () => {
           <h2 className="section-title">Acesse Nossos Sistemas</h2>
           <div className="sistemas-grid">
             <a
-              href="https://portal.gruponf.com"
+              href="https://portal.grupofn.com"
               target="_blank"
               rel="noopener noreferrer"
               className="sistema-card"
@@ -222,7 +222,7 @@ const ServicosPage = () => {
               <p>Acesse seu portal</p>
             </a>
             <a
-              href="https://sieg.gruponf.com"
+              href="https://sieg.grupofn.com"
               target="_blank"
               rel="noopener noreferrer"
               className="sistema-card"
@@ -237,7 +237,7 @@ const ServicosPage = () => {
               <p>Sistema de gestão</p>
             </a>
             <a
-              href="https://unicont.gruponf.com"
+              href="https://unicont.grupofn.com"
               target="_blank"
               rel="noopener noreferrer"
               className="sistema-card"

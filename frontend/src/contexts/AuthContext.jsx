@@ -54,12 +54,12 @@ export const AuthProvider = ({ children }) => {
             // Tentar recriar usuário do token
             const email = token.replace('mock-token-', '');
             const emailToProfile = {
-              'admin@gruponf.com': { perfil: 'Admin', nome: 'Administrador' },
-              'gestao@gruponf.com': { perfil: 'Gestão', nome: 'Gestão' },
-              'comercial@gruponf.com': { perfil: 'Comercial', nome: 'Comercial' },
-              'supervisor@gruponf.com': { perfil: 'Supervisor', nome: 'Supervisor' },
-              'cs@gruponf.com': { perfil: 'CS', nome: 'Sucesso do Cliente' },
-              'cliente@gruponf.com': { perfil: 'Cliente', nome: 'Cliente' },
+              'admin@grupofn.com': { perfil: 'Admin', nome: 'Administrador' },
+              'gestao@grupofn.com': { perfil: 'Gestão', nome: 'Gestão' },
+              'comercial@grupofn.com': { perfil: 'Comercial', nome: 'Comercial' },
+              'supervisor@grupofn.com': { perfil: 'Supervisor', nome: 'Supervisor' },
+              'cs@grupofn.com': { perfil: 'CS', nome: 'Sucesso do Cliente' },
+              'cliente@grupofn.com': { perfil: 'Cliente', nome: 'Cliente' },
             };
             const userData = emailToProfile[email.toLowerCase()] || { perfil: 'Cliente', nome: 'Cliente' };
             const mockUser = {
@@ -120,12 +120,12 @@ export const AuthProvider = ({ children }) => {
     
     // Mapeamento de emails para perfis
     const emailToProfile = {
-      'admin@gruponf.com': { perfil: 'Admin', nome: 'Administrador' },
-      'gestao@gruponf.com': { perfil: 'Gestão', nome: 'Gestão' },
-      'comercial@gruponf.com': { perfil: 'Comercial', nome: 'Comercial' },
-      'supervisor@gruponf.com': { perfil: 'Supervisor', nome: 'Supervisor' },
-      'cs@gruponf.com': { perfil: 'CS', nome: 'Sucesso do Cliente' },
-      'cliente@gruponf.com': { perfil: 'Cliente', nome: 'Cliente' },
+      'admin@grupofn.com': { perfil: 'Admin', nome: 'Administrador' },
+      'gestao@grupofn.com': { perfil: 'Gestão', nome: 'Gestão' },
+      'comercial@grupofn.com': { perfil: 'Comercial', nome: 'Comercial' },
+      'supervisor@grupofn.com': { perfil: 'Supervisor', nome: 'Supervisor' },
+      'cs@grupofn.com': { perfil: 'CS', nome: 'Sucesso do Cliente' },
+      'cliente@grupofn.com': { perfil: 'Cliente', nome: 'Cliente' },
     };
     
     // Verificar se o email está no mapeamento
@@ -134,7 +134,7 @@ export const AuthProvider = ({ children }) => {
     if (!userData) {
       // Se não estiver no mapeamento, usar padrão baseado no domínio ou Admin
       const domain = email.split('@')[1];
-      if (domain === 'gruponf.com') {
+      if (domain === 'grupofn.com') {
         userData = { perfil: 'Admin', nome: 'Usuário' };
       } else {
         userData = { perfil: 'Cliente', nome: 'Cliente' };

@@ -23,7 +23,7 @@ const LinksUploadPage = () => {
           razaoSocial: 'Empresa Exemplo 1',
           cnpj: '12.345.678/0001-90',
           email: 'maria@empresa.com',
-          ultimoLink: 'https://plataforma.gruponf.com/upload/link-abc123',
+          ultimoLink: 'https://plataforma.grupofn.com/upload/link-abc123',
           status: 'ativo',
           dataExpiracao: '2025-02-28',
           documentos: ['Balanço Patrimonial', 'DRE']
