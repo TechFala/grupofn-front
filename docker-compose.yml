@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_DIRECTUS_URL=${VITE_DIRECTUS_URL:-http://localhost:8055}
+        - VITE_DIRECTUS_TOKEN=${VITE_DIRECTUS_TOKEN:-}
+    container_name: grupofn-frontend
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+    networks:
+      - grupofn-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  grupofn-network:
+    driver: bridge

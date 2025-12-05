@@ -48,16 +48,51 @@
   object-fit: cover;
 }
 
+.servico-title-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: var(--spacing-md);
+}
+
 .servico-title {
   font-size: 3rem;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: var(--spacing-md);
+  margin-bottom: 0;
   letter-spacing: -0.02em;
   background: linear-gradient(135deg, var(--text-primary) 0%, var(--brand-primary) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  position: relative;
+  z-index: 1;
+}
+
+.servico-editable-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--brand-primary);
+  background: rgba(0, 54, 199, 0.1);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  margin-left: var(--spacing-sm);
+  border: 1px solid rgba(0, 54, 199, 0.2);
+  position: relative;
+  top: -0.5rem;
+}
+
+.servico-edit-notice {
+  max-width: 900px;
+  margin: var(--spacing-lg) auto 0;
+  padding: var(--spacing-lg);
+  background: rgba(0, 54, 199, 0.05);
+  border-left: 4px solid var(--brand-primary);
+  border-radius: var(--radius-md);
+  font-style: italic;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
   position: relative;
   z-index: 1;
 }

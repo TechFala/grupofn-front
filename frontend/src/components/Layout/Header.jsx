@@ -21,7 +21,6 @@ const Header = ({ user, onLogout, onProfileClick, onToggleSidebar, sidebarOpen }
           </button>
           <div className="logo">
             <img src="/Camada_1-2.webp" alt="Grupo FN" className="logo-img" />
-            <span className="logo-text">Grupo FN</span>
           </div>
         </div>
         

@@ -78,11 +78,48 @@ const getMarkerSize = (index) => {
 // ============================================
 
 const ProgressTimeline = ({ progresso = 0, fechamentos = [] }) => {
-  const [progress, setProgress] = useState(progresso);
+  const [progress, setProgress] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
 
-  // Sincronizar com prop progresso
+  // Animar progresso gradualmente
   useEffect(() => {
-    setProgress(progresso);
+    if (progresso === 0) {
+      setProgress(0);
+      return;
+    }
+
+    setIsAnimating(true);
+    const duration = 2000; // 2 segundos para animar
+    const startProgress = progress;
+    const endProgress = progresso;
+    const startTime = Date.now();
+    let animationFrameId;
+
+    const animate = () => {
+      const elapsed = Date.now() - startTime;
+      const progressPercent = Math.min(elapsed / duration, 1);
+      
+      // Easing function (ease-out cubic)
+      const easeOut = 1 - Math.pow(1 - progressPercent, 3);
+      const currentProgress = startProgress + (endProgress - startProgress) * easeOut;
+      
+      setProgress(currentProgress);
+
+      if (progressPercent < 1) {
+        animationFrameId = requestAnimationFrame(animate);
+      } else {
+        setIsAnimating(false);
+        setProgress(endProgress); // Garantir valor final exato
+      }
+    };
+
+    animationFrameId = requestAnimationFrame(animate);
+    
+    return () => {
+      if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+      }
+    };
   }, [progresso]);
 
   // Posições dos marcadores na barra (0-100%)
@@ -166,7 +203,7 @@ const ProgressTimeline = ({ progresso = 0, fechamentos = [] }) => {
 
               {/* Barra preenchida */}
               <div
-                className="absolute left-0 top-0 h-full rounded-full transition-all duration-500 ease-out"
+                className="absolute left-0 top-0 h-full rounded-full"
                 style={{
                   width: `${Math.min(progress, 100)}%`,
                   background: `linear-gradient(90deg, 
@@ -175,6 +212,7 @@ const ProgressTimeline = ({ progresso = 0, fechamentos = [] }) => {
                     hsl(217, 91%, 50%) 60%, 
                     hsl(211, 96%, 78%) 100%)`,
                   boxShadow: "0 2px 8px rgba(30, 64, 175, 0.2)",
+                  transition: "width 0.1s linear",
                 }}
               />
 
@@ -204,10 +242,11 @@ const ProgressTimeline = ({ progresso = 0, fechamentos = [] }) => {
 
               {/* Ícone de Progresso */}
               <div
-                className="absolute top-1/2 z-10 transition-all duration-500 ease-out"
+                className="absolute top-1/2 z-10"
                 style={{
                   left: `${Math.min(progress, 100)}%`,
                   transform: "translate(-50%, -50%)",
+                  transition: "left 0.1s linear",
                 }}
               >
                 <ProgressIcon />
